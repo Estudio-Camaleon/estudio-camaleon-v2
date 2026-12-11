@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n/config";
+
 export interface TeamMember {
   name: string;
   role: string;
@@ -10,11 +12,21 @@ export interface TeamMember {
   };
 }
 
-export const teamData: TeamMember[] = [
+type Localized = Record<Locale, string>;
+
+interface RawTeamMember extends Omit<TeamMember, "role" | "specialty"> {
+  role: Localized;
+  specialty: Localized;
+}
+
+const rawTeamData: RawTeamMember[] = [
   {
     name: "Facundo Vera",
-    role: "Programador Full-Stack - SEO",
-    specialty: "Frontend UI/UX",
+    role: {
+      es: "Programador Full-Stack",
+      en: "Full-Stack Developer",
+    },
+    specialty: { es: "Frontend UI/UX", en: "Frontend UI/UX" },
     image: "/images/team/Facundo.webp",
     links: {
       github: "https://github.com/LynxWiLd",
@@ -24,8 +36,11 @@ export const teamData: TeamMember[] = [
   },
   {
     name: "Nicolás Moya",
-    role: "Programador Full-Stack",
-    specialty: "Backend",
+    role: {
+      es: "Programador Full-Stack",
+      en: "Full-Stack Developer",
+    },
+    specialty: { es: "Backend", en: "Backend" },
     image: "/images/team/Nicolas.webp",
     links: {
       github: "https://github.com/Niconeta",
@@ -35,8 +50,14 @@ export const teamData: TeamMember[] = [
   },
   {
     name: "Maximiliano Figueroa",
-    role: "Diseñador Multimedial",
-    specialty: "Soluciones visuales y entornos digitales.",
+    role: {
+      es: "Diseñador Multimedial",
+      en: "Multimedia Designer",
+    },
+    specialty: {
+      es: "Soluciones visuales y entornos digitales.",
+      en: "Visual solutions and digital environments.",
+    },
     image: "/images/team/Maxi.webp",
     links: {
       linkedin:
@@ -46,12 +67,38 @@ export const teamData: TeamMember[] = [
   },
   {
     name: "Darío Atencio",
-    role: "Community Manager - Scrum",
-    specialty: "Estrategia y Marketing.",
+    role: {
+      es: "Project Marketing y Scrum",
+      en: "Project Marketing & Scrum",
+    },
+    specialty: {
+      es: "Estrategia y Marketing.",
+      en: "Strategy and Marketing.",
+    },
     image: "/images/team/Dario.webp",
     links: {
       linkedin: "https://www.linkedin.com/in/darioate13/",
       email: "darioatencio23@gmail.com",
     },
   },
+  {
+    name: "Enzo Gonzales",
+    role: {
+      es: "Programador Full-Stack",
+      en: "Full-Stack Developer",
+    },
+    specialty: { es: "Desarrollo Full-Stack", en: "Full-Stack Development" },
+    image: "/images/team/enzo.jpeg",
+    links: {},
+  },
 ];
+
+export function getTeamData(locale: Locale): TeamMember[] {
+  return rawTeamData.map((member) => ({
+    ...member,
+    role: member.role[locale],
+    specialty: member.specialty[locale],
+  }));
+}
+
+export const teamData: TeamMember[] = getTeamData("es");

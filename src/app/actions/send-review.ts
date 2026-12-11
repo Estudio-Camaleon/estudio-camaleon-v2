@@ -72,7 +72,7 @@ export async function sendReviewEmail(formData: FormData) {
             <!-- Footer Corporativo -->
             <div style="text-align: center; margin-top: 35px; border-top: 1px solid #2a372f; padding-top: 24px;">
               <p style="font-size: 12px; color: #94a3b8; margin: 0; font-weight: 600;">
-                © 2026 <span style="color: #2ecc70;">Estudio Camaleón</span>. Built with excellence.
+                © 2026 <span style="color: #2ecc70;">Estudio Camaleón</span>. Todos los derechos reservados.
               </p>
             </div>
 

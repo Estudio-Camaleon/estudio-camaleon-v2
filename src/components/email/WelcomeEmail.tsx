@@ -33,7 +33,7 @@ export const WelcomeEmail = ({ name, email, message }: EmailProps) => {
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:24px;">
                 <tr>
                   <td style="font-size:28px;line-height:1.3;font-weight:700;color:#111827;padding-bottom:12px;">
-                    Nueva consulta en Estudio Camaleon
+                    Nueva consulta en Estudio Camaleón
                   </td>
                 </tr>
                 <tr>

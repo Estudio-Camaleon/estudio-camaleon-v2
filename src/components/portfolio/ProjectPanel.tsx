@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Image from "next/image";
@@ -6,6 +6,7 @@ import { Project } from "@/data/portfolio";
 import MascotaSaludo from "@/components/ui/MascotaSaludo";
 import ProjectBackground from "./ProjectBackgrounds";
 import { useInView } from "@/hooks/useInView";
+import { useI18n } from "@/i18n/LocaleProvider";
 
 interface ProjectPanelProps {
   project: Project;
@@ -18,6 +19,7 @@ const ProjectPanel = React.memo(function ProjectPanel({
   index,
   onOpenModal,
 }: ProjectPanelProps) {
+  const { dict } = useI18n();
   const [isHovered, setIsHovered] = useState(false);
   const { ref: panelRef, isInView } = useInView({ rootMargin: "100px", once: false });
 
@@ -73,7 +75,7 @@ const ProjectPanel = React.memo(function ProjectPanel({
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-500/15 border border-amber-400/30 rounded-full">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
                   <span className="text-[9px] font-bold uppercase tracking-[0.15em] text-amber-300">
-                    En Desarrollo
+                    {dict.projectStatus.development}
                   </span>
                 </span>
               )}
@@ -85,14 +87,6 @@ const ProjectPanel = React.memo(function ProjectPanel({
           </p>
 
           <div className="flex flex-wrap gap-2 pt-2">
-            {project.techStack.map((tech) => (
-              <span
-                key={tech}
-                className="px-4 py-1.5 bg-black/40 border border-white/10 text-[10px] font-bold text-white/80 rounded-full uppercase tracking-widest backdrop-blur-md"
-              >
-                {tech}
-              </span>
-            ))}
           </div>
 
           <div className="pt-6 pb-12 md:pb-0 flex items-center gap-3">
@@ -108,12 +102,9 @@ const ProjectPanel = React.memo(function ProjectPanel({
             )}
             <button
               onClick={() => onOpenModal(project)}
-              className="cta-button group relative overflow-hidden px-8 py-4 bg-primary text-bg-dark font-black rounded-full transition-all hover:scale-105 active:scale-95 flex items-center gap-3 w-fit shadow-[0_0_20px_rgba(57,255,20,0.2)]"
+              className="inline-flex items-center justify-center rounded-full bg-primary px-8 py-4 text-sm font-semibold tracking-wide text-bg-dark shadow-[0_8px_30px_rgba(46,204,112,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0"
             >
-              <span>Explorar Caso</span>
-              <span className="group-hover:translate-x-2 transition-transform">
-                →
-              </span>
+              {dict.projectPanel.explore}
             </button>
           </div>
         </div>

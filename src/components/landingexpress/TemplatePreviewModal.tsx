@@ -4,6 +4,7 @@ import React, { useEffect } from "react";
 import Image from "next/image";
 import { FiX, FiMessageSquare, FiExternalLink } from "react-icons/fi";
 import { Template } from "@/data/templatesData";
+import { useI18n } from "@/i18n/LocaleProvider";
 
 export default function TemplatePreviewModal({
   template,
@@ -12,6 +13,7 @@ export default function TemplatePreviewModal({
   template: Template | null;
   onClose: () => void;
 }) {
+  const { dict } = useI18n();
   // Bloqueo de scroll
   useEffect(() => {
     if (template) {
@@ -42,7 +44,7 @@ export default function TemplatePreviewModal({
         <div className="relative w-full md:w-1/2 h-[300px] md:h-[500px] overflow-hidden">
           {/* Hint */}
           <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 bg-black/60 text-white text-xs px-3 py-1 rounded-full animate-pulse">
-            Deslizá ↓
+            {dict.templateModal.scrollHint}
           </div>
 
           {/* Scroll container */}
@@ -87,12 +89,12 @@ export default function TemplatePreviewModal({
           {/* CTA */}
           <div className="flex flex-col gap-3">
             <a
-              href={`https://wa.me/5493813583226?text=Hola!%20Quiero%20la%20${template.title}`}
+              href={`https://wa.me/5493813583226?text=${encodeURIComponent(`${dict.templateModal.whatsapp} ${template.title}`)}`}
               target="_blank"
               className="bg-primary text-black font-bold py-3 rounded-xl text-center"
             >
               <FiMessageSquare className="inline mr-2" />
-              Quiero esta plantilla
+              {dict.templateModal.want}
             </a>
 
             {template.demoUrl && (
@@ -102,7 +104,7 @@ export default function TemplatePreviewModal({
                 className="border border-border-dark py-3 rounded-xl text-center text-white"
               >
                 <FiExternalLink className="inline mr-2" />
-                Ver demo real
+                {dict.templateModal.seeDemo}
               </a>
             )}
           </div>

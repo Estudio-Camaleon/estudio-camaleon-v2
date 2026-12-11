@@ -1,37 +1,46 @@
+﻿import type { Locale } from "@/i18n/config";
+
 export interface Project {
   title: string;
   description: string;
   category: string;
-  techStack: string[];
   img: string;
   imgLaptop: string;
   imgMobile: string;
   link: string;
   repo?: string;
   status: "completed" | "development";
-  // Propiedades para el control de fondos dinámicos
   bgType: "aurora" | "none";
   bgColor: string;
 }
 
-export const portfolioData: Project[] = [
+type Localized = Record<Locale, string>;
+
+interface RawProject {
+  title: Localized;
+  description: Localized;
+  category: Localized;
+  img: string;
+  imgLaptop: string;
+  imgMobile: string;
+  link: string;
+  repo?: string;
+  status: "completed" | "development";
+  bgType: "aurora" | "none";
+  bgColor: string;
+}
+
+const rawPortfolioData: RawProject[] = [
   {
-    title: "NEO — Plataforma Gastronómica",
-    description:
-      "SaaS multi-tenant para restaurantes. Menú digital, pedidos en tiempo real, radar de pedidos, Mercado Pago y panel admin.",
-    category: "SaaS / Gastronomía",
-    techStack: [
-      "Next.js 16",
-      "TypeScript",
-      "Tailwind CSS v4",
-      "shadcn/ui",
-      "Supabase",
-      "Zustand",
-      "Mercado Pago",
-      "Zod",
-      "Vitest",
-      "semantic-release",
-    ],
+    title: {
+      es: "NEO — Plataforma Gastronómica",
+      en: "NEO — Restaurant Platform",
+    },
+    description: {
+      es: "Plataforma SaaS para restaurantes: men\u00FA digital, gesti\u00F3n de pedidos en tiempo real, cobros con Mercado Pago y panel de administraci\u00F3n en un solo lugar.",
+      en: "SaaS platform for restaurants: digital menu, real-time order management, Mercado Pago payments, and an admin panel in one place.",
+    },
+    category: { es: "SaaS / Gastronomía", en: "SaaS / Food & Dining" },
     img: "/images/proyectos/covers/Neo_portada.webp",
     imgLaptop:
       "/images/proyectos/preview/neo/desktop/neo-gastronomia-deskopt.png",
@@ -43,22 +52,15 @@ export const portfolioData: Project[] = [
     bgColor: "#10B981",
   },
   {
-    title: "Mundo Anime Tucumán",
-    description:
-      "Web del evento geek Mundo Anime Tucumán. Muestra info del evento, artistas, actividades, galería y panel admin CRUD.",
-    category: "Web App / Eventos",
-    techStack: [
-      "React 19",
-      "Vite 8",
-      "Bootstrap 5",
-      "Tailwind CSS 4",
-      "Framer Motion",
-      "Express 5",
-      "MongoDB/Mongoose",
-      "JWT",
-      "Cloudinary",
-      "Vercel Blob",
-    ],
+    title: {
+      es: "Mundo Anime Tucumán",
+      en: "Mundo Anime Tucumán",
+    },
+    description: {
+      es: "Sitio oficial del evento con informaci\u00F3n, artistas y actividades, m\u00E1s una galer\u00EDa y un panel de administraci\u00F3n para gestionar el contenido.",
+      en: "Official event website with information, artists, and activities, plus a gallery and an admin panel to manage content.",
+    },
+    category: { es: "Web App / Eventos", en: "Web App / Events" },
     img: "/images/proyectos/covers/MundoAnimeTucumanPortada.webp",
     imgLaptop:
       "/images/proyectos/preview/mundoanime/desktop/DesktopMundoAnime.png",
@@ -71,49 +73,15 @@ export const portfolioData: Project[] = [
     bgColor: "#a09d96",
   },
   {
-    title: "Estudio Camaleón",
-    description:
-      "Sitio web/marketing de un estudio de desarrollo de software. Muestra servicios, portafolio, equipo y testimonios.",
-    category: "Corporate / Portfolio",
-    techStack: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Tailwind CSS v4",
-      "shadcn/ui",
-      "Framer Motion",
-      "GSAP",
-      "Three.js",
-      "Swiper",
-      "Resend",
-      "semantic-release",
-    ],
-    img: "/images/proyectos/covers/EstudioCamaleonPortada.webp",
-    imgLaptop:
-      "/images/proyectos/preview/estudiocamaleon/desktop/DesktopEstudioCamaleon.png",
-    imgMobile:
-      "/images/proyectos/preview/estudiocamaleon/mobile/MobileEstudioCamaleon.png",
-    link: "https://estudiocamaleontuc.com",
-    repo: "https://github.com/Estudio-Camaleon/estudio-camaleon-v2",
-    status: "completed",
-    bgType: "aurora",
-    bgColor: "#39FF14",
-  },
-  {
-    title: "LynxBio",
-    description:
-      "Link-in-Bio SaaS tipo Linktree. Los usuarios crean una página personalizada con sus enlaces, con dashboard drag-and-drop.",
-    category: "SaaS / Link-in-Bio",
-    techStack: [
-      "React 19",
-      "Vite 8",
-      "Bootstrap 5",
-      "Express 5",
-      "MongoDB/Mongoose",
-      "JWT",
-      "Cloudinary",
-      "react-beautiful-dnd",
-    ],
+    title: {
+      es: "LynxBio",
+      en: "LynxBio",
+    },
+    description: {
+      es: "Plataforma link-in-bio para crear una p\u00E1gina personal con enlaces y perfil, con un panel de edici\u00F3n simple de arrastrar y soltar.",
+      en: "Link-in-bio platform for building a personal page with links and profile, featuring a simple drag-and-drop editor.",
+    },
+    category: { es: "SaaS / Link-in-Bio", en: "SaaS / Link-in-Bio" },
     img: "/images/proyectos/covers/LynxbioPortada.webp",
     imgLaptop: "/images/proyectos/preview/lynxbio/desktop/DesktopLynxBio.png",
     imgMobile: "/images/proyectos/preview/lynxbio/mobile/MobileLynxBio.png",
@@ -124,21 +92,15 @@ export const portfolioData: Project[] = [
     bgColor: "#3B82F6",
   },
   {
-    title: "Upiti",
-    description:
-      "E-commerce con dark UI. Vendedores publican productos, compradores navegan y compran, reseñas, autenticación con email.",
-    category: "E-commerce",
-    techStack: [
-      "Next.js 16",
-      "React 19",
-      "Tailwind CSS v4",
-      "Supabase (Auth + DB + Storage)",
-      "Framer Motion",
-      "Embla Carousel",
-      "Nodemailer",
-      "Zod",
-      "semantic-release",
-    ],
+    title: {
+      es: "Upiti",
+      en: "Upiti",
+    },
+    description: {
+      es: "Tienda online con experiencia dark: publicaci\u00F3n de productos, compras, rese\u00F1as y autenticaci\u00F3n de usuarios en una interfaz \u00E1gil.",
+      en: "Online store with a dark experience: product publishing, purchases, reviews, and user authentication in a fast interface.",
+    },
+    category: { es: "E-commerce", en: "E-commerce" },
     img: "/images/proyectos/covers/Portada_Upiti_portfolio.webp",
     imgLaptop: "/images/proyectos/preview/upiti/desktop/DesktopUpiti.png",
     imgMobile: "/images/proyectos/preview/upiti/mobile/MobileUpiti.png",
@@ -149,21 +111,15 @@ export const portfolioData: Project[] = [
     bgColor: "#ec335b",
   },
   {
-    title: "Mandarina Store Tuc",
-    description:
-      "E-commerce de stickers, agendas y planners (Tucumán, Argentina). Carrito con checkout por WhatsApp y panel admin.",
-    category: "E-commerce",
-    techStack: [
-      "React 18",
-      "TypeScript",
-      "Vite 6",
-      "Tailwind CSS v4",
-      "shadcn/ui",
-      "Material UI 7",
-      "Supabase",
-      "Recharts",
-      "semantic-release",
-    ],
+    title: {
+      es: "Mandarina Store Tuc",
+      en: "Mandarina Store Tuc",
+    },
+    description: {
+      es: "Tienda online de stickers, agendas y planners con carrito de compras, checkout directo por WhatsApp y panel de administraci\u00F3n.",
+      en: "Online store for stickers, agendas, and planners with shopping cart, direct WhatsApp checkout, and an admin panel.",
+    },
+    category: { es: "E-commerce", en: "E-commerce" },
     img: "/images/proyectos/covers/Mandarina_portada_portfolio.webp",
     imgLaptop: "",
     imgMobile: "",
@@ -174,3 +130,12 @@ export const portfolioData: Project[] = [
     bgColor: "#f59e0b",
   },
 ];
+
+export function getPortfolioData(locale: Locale): Project[] {
+  return rawPortfolioData.map((project) => ({
+    ...project,
+    title: project.title[locale],
+    description: project.description[locale],
+    category: project.category[locale],
+  }));
+}

@@ -91,7 +91,7 @@ export const ProjectInquiryEmail = (
                             logoCid
                               ? `<img
                                 src="cid:${logoCid}"
-                                alt="Estudio Camaleon"
+                                alt="Estudio Camaleón"
                                 height="60"
                                 style="display:inline-block;height:60px;width:auto;max-width:400px;border:0;outline:none;text-decoration:none;"
                               />`

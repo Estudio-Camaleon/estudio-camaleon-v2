@@ -54,3 +54,97 @@
   animation: tech-scroll 40s linear infinite;
   will-change: transform;
 }
+
+/* Hero: shimmer del degradado del título */
+@keyframes hero-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: -200% 50%;
+  }
+}
+
+/* Hero: entrada escalonada */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hero: resplandor pulsante detrás del título */
+@keyframes hero-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+.hero-gradient-text {
+  background-image: linear-gradient(
+    90deg,
+    #2ecc70 0%,
+    #7df0a4 25%,
+    #d7ffe6 50%,
+    #7df0a4 75%,
+    #2ecc70 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hero-gradient 9s linear infinite;
+  filter: drop-shadow(0 0 18px rgba(46, 204, 112, 0.18));
+}
+
+.hero-rise {
+  animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-glow {
+  animation: hero-glow 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-gradient-text,
+  .hero-rise,
+  .hero-glow {
+    animation: none !important;
+  }
+}
+
+nav,
+nav a,
+nav button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+nav a:focus:not(:focus-visible),
+nav button:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+nav a:focus-visible,
+nav button:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.35);
+  outline-offset: 3px;
+}
+
+nav [class*="shine"]::before,
+nav [class*="shine"]::after,
+nav [class*="glare"]::before,
+nav [class*="glare"]::after {
+  opacity: 0 !important;
+  transform: none !important;
+}

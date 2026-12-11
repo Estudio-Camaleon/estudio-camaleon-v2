@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { Monitor, Smartphone, ArrowLeft, ExternalLink } from "lucide-react";
+import { useI18n } from "@/i18n/LocaleProvider";
 
 interface ProjectModalProps {
   isOpen: boolean;
@@ -33,7 +34,10 @@ function useValidUrl(url?: string) {
   }
 }
 
-const PlaceholderContent = ({ mode }: { mode: string }) => (
+const PlaceholderContent = ({ modeKey }: { modeKey: "desktop" | "mobile" }) => {
+  const { dict } = useI18n();
+  const mode = dict.projectModal[modeKey];
+  return (
   <div className="w-full h-full flex flex-col items-center justify-center bg-[#0a0a0a] gap-6 p-10 text-center">
     <div className="relative w-20 h-20 opacity-30 animate-pulse">
       <Image
@@ -45,21 +49,22 @@ const PlaceholderContent = ({ mode }: { mode: string }) => (
     </div>
     <div className="space-y-2">
       <p className="text-primary font-bold uppercase tracking-[0.3em] text-[10px]">
-        Procesando UI
+        {dict.projectModal.processing}
       </p>
       <p className="text-white/40 text-xs max-w-[220px] font-light leading-relaxed">
-        Las capturas de la interfaz {mode} están siendo renderizadas para este
-        proyecto.
+        {dict.projectModal.placeholder.replace("{mode}", mode)}
       </p>
     </div>
   </div>
-);
+  );
+};
 
 export default function ProjectModal({
   isOpen,
   onClose,
   project,
 }: ProjectModalProps) {
+  const { dict } = useI18n();
   const [view, setView] = useState<ViewMode>("selection");
   const modalRef = useRef(null);
   const overlayRef = useRef(null);
@@ -111,7 +116,7 @@ export default function ProjectModal({
                 className="flex items-center gap-2 text-primary hover:text-white transition-all text-[10px] font-bold uppercase tracking-widest group bg-white/5 px-4 py-2 rounded-full"
               >
                 <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-                Volver
+                {dict.projectModal.back}
               </button>
             )}
             <h3 className="text-xl md:text-2xl font-black text-white tracking-tight">
@@ -131,10 +136,10 @@ export default function ProjectModal({
           {view === "selection" && (
             <div className="flex flex-col items-center justify-center py-8 md:py-16">
               <span className="text-primary/80 text-[10px] font-bold uppercase tracking-[0.4em] mb-4">
-                Preview Mode
+                {dict.projectModal.previewMode}
               </span>
               <h4 className="text-white text-3xl md:text-4xl font-black mb-12 text-center tracking-tighter">
-                Selecciona la Vista
+                {dict.projectModal.selectView}
               </h4>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-3xl">
@@ -149,7 +154,7 @@ export default function ProjectModal({
                     />
                   </div>
                   <span className="font-bold text-white uppercase tracking-[0.2em] text-xs">
-                    Desktop Version
+                    {dict.projectModal.desktopVersion}
                   </span>
                 </button>
 
@@ -164,7 +169,7 @@ export default function ProjectModal({
                     />
                   </div>
                   <span className="font-bold text-white uppercase tracking-[0.2em] text-xs">
-                    Mobile Version
+                    {dict.projectModal.mobileVersion}
                   </span>
                 </button>
               </div>
@@ -185,7 +190,7 @@ export default function ProjectModal({
                         className="w-full h-auto"
                       />
                     ) : (
-                      <PlaceholderContent mode="Desktop" />
+                      <PlaceholderContent modeKey="desktop" />
                     )}
                   </div>
                 </div>
@@ -214,7 +219,7 @@ export default function ProjectModal({
                         className="w-full h-auto"
                       />
                     ) : (
-                      <PlaceholderContent mode="Mobile" />
+                      <PlaceholderContent modeKey="mobile" />
                     )}
                   </div>
                 </div>
@@ -233,7 +238,7 @@ export default function ProjectModal({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 px-8 py-4 bg-primary text-black font-black rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_0_30px_rgba(57,255,20,0.2)] uppercase text-[10px] tracking-[0.2em]"
               >
-                Visitar Proyecto Real <ExternalLink className="w-4 h-4" />
+                {dict.projectModal.visit} <ExternalLink className="w-4 h-4" />
               </a>
             </div>
           )}
