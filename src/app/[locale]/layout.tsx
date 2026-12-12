@@ -22,8 +22,8 @@ export async function generateMetadata({
     title: dict.meta.title,
     description: dict.meta.description,
     icons: {
-      icon: "/icons/LogoWeb.svg",
-      shortcut: "/favicon.ico",
+      icon: "/icon.svg",
+      shortcut: "/icon.svg",
       apple: "/apple-touch-icon.png",
     },
     keywords: dict.meta.keywords,
