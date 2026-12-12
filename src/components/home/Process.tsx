@@ -1,161 +1,201 @@
-"use client";
+﻿"use client";
 
-import { motion } from "framer-motion";
-import {
-  IoSpeedometerOutline,
-  IoShieldCheckmarkOutline,
-  IoGitBranchOutline,
-  IoChatbubbleEllipsesOutline,
-  IoSyncOutline,
-} from "react-icons/io5";
-import { scrumSteps } from "@/data/process";
+import { motion, useReducedMotion } from "framer-motion";
+import { getScrumSteps } from "@/data/process";
+import { useI18n } from "@/i18n/LocaleProvider";
+import { GreenFeatureCard } from "@/components/ui/GreenFeatureCard";
+import { FiClock, FiShuffle, FiMessageCircle, FiEye, FiZap } from "react-icons/fi";
+
+const icons = [FiClock, FiShuffle, FiMessageCircle, FiEye, FiZap];
+
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.12,
+      delayChildren: 0.04,
+    },
+  },
+};
+
+const stepVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.45,
+      ease: [0.22, 1, 0.36, 1] as const,
+    },
+  },
+};
 
 const Process = () => {
-  const trustBadges = [
-    {
-      icon: IoSpeedometerOutline,
-      title: "Velocidad",
-      desc: "Entregas constantes cada 2 semanas.",
-    },
-    {
-      icon: IoShieldCheckmarkOutline,
-      title: "Flexibilidad",
-      desc: "Adaptación a cambios y nuevas prioridades.",
-    },
-    {
-      icon: IoGitBranchOutline,
-      title: "Comunicación",
-      desc: "Colaboración constante y transparente.",
-    },
-    {
-      icon: IoChatbubbleEllipsesOutline,
-      title: "Transparencia",
-      desc: "Visibilidad total del progreso real.",
-    },
-    {
-      icon: IoSyncOutline,
-      title: "Iteración",
-      desc: "Valor entregado desde el primer sprint.",
-    },
-  ];
+  const { locale, dict } = useI18n();
+  const prefersReducedMotion = useReducedMotion();
+  const scrumSteps = getScrumSteps(locale);
+  const trustBadges = dict.process.trust;
+
+  const viewportConfig = { once: true, amount: "some" as const };
 
   return (
     <section
       id="proceso"
-      className=" bg-bg-dark relative overflow-hidden w-full flex flex-col items-center"
+      className="relative w-full overflow-x-clip bg-[#030504] py-14 sm:py-24 md:py-36"
     >
-      {/* Glow de fondo masivo */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full pointer-events-none -z-10">
-        <div className="absolute top-1/2 left-1/2 w-full max-w-[1400px] h-[800px] bg-primary/5 rounded-full blur-[200px] -translate-x-1/2 -translate-y-1/2" />
-      </div>
-
-      <div className="w-full px-6 md:px-12 lg:px-24 xl:px-32">
-        {/* Header Seccion */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-24 items-end mb-24 md:mb-40">
+      <div className="parallax-layer relative z-10 mx-auto w-full max-w-[1520px] px-5 sm:px-10 lg:px-16 xl:px-20">
+        {/* Encabezado */}
+        <div className="mb-12 grid grid-cols-1 gap-6 sm:mb-16 lg:mb-24 lg:grid-cols-12 lg:items-end lg:gap-12">
           <motion.div
             className="lg:col-span-7"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={viewportConfig}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="section-badge mb-6 inline-block tracking-[0.4em] text-xs">
-              MÉTODO ESTUDIO CAMALEÓN
-            </span>
-            <h2 className="text-5xl md:text-7xl lg:text-[100px] font-black text-white tracking-tighter leading-[0.95] md:leading-[1]">
-              Desarrollamos con <br />
-              <span className="text-primary italic whitespace-nowrap">
-                Mutación Ágil
+            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.26em] text-white/50 sm:mb-4 sm:text-xs">
+              {dict.process.badge}
+            </p>
+            <h2 className="max-w-3xl text-balance text-3xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[56px] xl:text-[62px]">
+              <span className="block">{dict.process.title1}</span>
+              <span className="mt-1 block text-[#22C55E] sm:mt-1.5">
+                {dict.process.title2}
               </span>
             </h2>
           </motion.div>
 
           <motion.div
-            className="lg:col-span-5 lg:pb-6"
-            initial={{ opacity: 0, y: 20 }}
+            className="lg:col-span-5 lg:justify-self-end lg:pb-2"
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3, duration: 0.8 }}
+            viewport={viewportConfig}
+            transition={{ delay: 0.08, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
-            <p className="text-text-secondary text-lg md:text-2xl leading-relaxed border-l-2 border-primary/30 pl-6 md:pl-10">
-              Scrum nos permite adaptarnos rápidamente a los cambios, mejorar
-              continuamente y entregar valor real en cada{" "}
-              <span className="text-white font-medium">iteración</span>.
+            <p className="max-w-md text-pretty text-sm leading-relaxed text-white/75 sm:text-base xl:text-[17px]">
+              {dict.process.paragraphStart}{" "}
+              <span className="font-semibold text-white">
+                {dict.process.paragraphHighlight}
+              </span>
+              {dict.process.paragraphEnd}
             </p>
           </motion.div>
         </div>
 
-        {/* Pasos de Proceso */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-20 md:gap-12 lg:gap-24 xl:gap-32 mb-32 md:mb-40">
-          {scrumSteps.map((step, index) => {
-            const IconComponent = step.icon;
+        {/* Pasos 01 / 02 / 03 */}
+        <div className="relative mb-16 sm:mb-24 md:mb-32">
+          <motion.svg
+            aria-hidden="true"
+            viewBox="0 0 1200 420"
+            preserveAspectRatio="none"
+            initial={prefersReducedMotion ? false : { opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={viewportConfig}
+            transition={{ duration: 0.65, delay: 0.12 }}
+            className="pointer-events-none inset-x-0 inset-y-0 hidden h-full w-full md:block md:absolute"
+          >
+            <motion.line
+              x1="418"
+              y1="12"
+              x2="362"
+              y2="408"
+              stroke="rgba(34, 197, 94, 0.22)"
+              strokeWidth="1.25"
+              vectorEffect="non-scaling-stroke"
+              initial={prefersReducedMotion ? false : { pathLength: 0 }}
+              whileInView={{ pathLength: 1 }}
+              viewport={viewportConfig}
+              transition={{ duration: 0.8, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            />
+            <motion.line
+              x1="818"
+              y1="12"
+              x2="762"
+              y2="408"
+              stroke="rgba(34, 197, 94, 0.22)"
+              strokeWidth="1.25"
+              vectorEffect="non-scaling-stroke"
+              initial={prefersReducedMotion ? false : { pathLength: 0 }}
+              whileInView={{ pathLength: 1 }}
+              viewport={viewportConfig}
+              transition={{ duration: 0.8, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            />
+          </motion.svg>
+
+          <motion.div
+            variants={prefersReducedMotion ? undefined : containerVariants}
+            initial={prefersReducedMotion ? false : "hidden"}
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="grid grid-cols-1 gap-10 sm:gap-14 md:grid-cols-3 md:gap-12 lg:gap-20 xl:gap-24"
+          >
+            {scrumSteps.map((step, index) => {
+              const stepNumber =
+                step.number ?? String(index + 1).padStart(2, "0");
+
+              return (
+                <motion.div
+                  key={stepNumber + (step.title ?? index)}
+                  variants={prefersReducedMotion ? undefined : stepVariants}
+                  className="relative flex flex-col justify-between md:px-4 lg:px-6"
+                >
+                  <div>
+                    <div className="mb-4 select-none sm:mb-8">
+                      <span className="block text-[64px] font-black leading-none tracking-tight text-[#14532D]/80 sm:text-[104px] lg:text-[132px] xl:text-[148px]">
+                        {stepNumber}
+                      </span>
+                    </div>
+
+                    <div className="flex items-start gap-3 sm:gap-3.5">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#22C55E] shadow-[0_0_12px_rgba(34,197,94,0.5)] sm:mt-2.5 sm:h-2.5 sm:w-2.5"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <h3 className="text-lg font-bold leading-snug tracking-tight text-white sm:text-2xl xl:text-[26px]">
+                          {step.title}
+                        </h3>
+                        <p className="mt-2.5 max-w-full text-pretty text-sm leading-relaxed text-white/75 sm:mt-3.5 sm:max-w-[35ch] sm:text-[15px] sm:leading-[1.65] xl:text-base">
+                          {step.description}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-6 pl-5 sm:mt-9 sm:pl-6">
+                    <div className="h-px w-full max-w-full bg-white/15 sm:max-w-[35ch]" />
+                  </div>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        </div>
+
+        {/* Grilla inferior de confianza */}
+        <motion.div
+          variants={prefersReducedMotion ? undefined : containerVariants}
+          initial={prefersReducedMotion ? false : "hidden"}
+          whileInView="visible"
+          viewport={viewportConfig}
+          className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-5"
+        >
+          {trustBadges.map((badge, i) => {
+            const Icon = icons[i] ?? FiZap;
             return (
               <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.7, delay: index * 0.2 }}
-                className="group relative flex flex-col"
+                key={badge.title ?? i}
+                variants={prefersReducedMotion ? undefined : stepVariants}
+                className="min-w-0"
               >
-                {/* Visual: Número + Icono */}
-                <div className="relative mb-8 md:mb-12">
-                  <span className="text-[120px] md:text-[160px] lg:text-[200px] font-black leading-none text-white/[0.02] group-hover:text-primary/[0.06] transition-all duration-1000 select-none inline-block">
-                    {step.number}
-                  </span>
-
-                  <div
-                    className={`absolute bottom-4 md:bottom-12 left-0 w-16 h-16 md:w-20 md:h-20 rounded-2xl md:rounded-[2rem] bg-gradient-to-br ${step.color} border border-white/10 flex items-center justify-center group-hover:scale-110 group-hover:-translate-y-4 transition-all duration-500 backdrop-blur-xl shadow-2xl group-hover:shadow-primary/20`}
-                  >
-                    <IconComponent className="w-7 h-7 md:w-9 md:h-9 text-primary group-hover:text-white transition-colors duration-500" />
-                  </div>
-                </div>
-
-                {/* Contenido */}
-                <div className="space-y-4 md:space-y-6 relative z-10">
-                  <h3 className="text-3xl md:text-4xl font-bold text-white tracking-tighter flex items-center gap-4">
-                    <span className="w-2 h-2 bg-primary rounded-full group-hover:scale-[3] transition-all duration-500" />
-                    {step.title}
-                  </h3>
-                  <p className="text-text-secondary leading-relaxed text-base md:text-lg lg:text-xl opacity-70 group-hover:opacity-100 transition-all duration-500">
-                    {step.description}
-                  </p>
-                </div>
-
-                {/* Línea de progreso */}
-                <div className="mt-10 h-[2px] w-full bg-white/5 relative overflow-hidden rounded-full">
-                  <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/50 to-transparent w-0 group-hover:w-full transition-all duration-[1.5s] ease-in-out" />
-                </div>
+                <GreenFeatureCard
+                  className="h-full min-h-[190px] sm:min-h-[210px]"
+                  icon={<Icon className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" />}
+                  title={badge.title}
+                  description={badge.desc}
+                />
               </motion.div>
             );
           })}
-        </div>
-
-        {/* Trust Badges */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-6">
-          {trustBadges.map((badge, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.4 + i * 0.1 }}
-              className="group/badge bg-surface-dark/20 border border-white/5 p-6 md:p-8 rounded-[2rem] flex flex-col items-center text-center gap-4 md:gap-6 hover:bg-surface-dark/40 hover:border-primary/20 transition-all duration-500 backdrop-blur-sm"
-            >
-              <div className="w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-white/5 flex items-center justify-center group-hover/badge:bg-primary/10 transition-colors">
-                <badge.icon className="text-primary text-2xl md:text-3xl group-hover/badge:scale-110 transition-transform" />
-              </div>
-              <div className="space-y-1 md:space-y-2">
-                <h4 className="text-white font-bold text-xs md:text-sm uppercase tracking-[0.2em]">
-                  {badge.title}
-                </h4>
-                <p className="text-text-secondary text-[11px] md:text-xs leading-relaxed opacity-60 group-hover/badge:opacity-100 transition-opacity">
-                  {badge.desc}
-                </p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

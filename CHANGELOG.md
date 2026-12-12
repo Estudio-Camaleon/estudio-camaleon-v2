@@ -1,4 +1,32 @@
-# [1.0.0-beta.2](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/compare/v1.0.0-beta.1...v1.0.0-beta.2) (2026-06-20)
+## [1.2.2](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/compare/v1.2.1...v1.2.2) (2026-09-14)
+
+
+### Bug Fixes
+
+* **responsive:** fix responsive issues across all pages ([57c9175](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/commit/57c91758600264988975fc668717936d2b6c0aa9))
+
+## [1.2.1](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/compare/v1.2.0...v1.2.1) (2026-09-14)
+
+
+### Performance Improvements
+
+* **portfolio:** optimize rendering performance with lazy loading and memoization ([476b82a](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/commit/476b82ab8206255492c45aee097e136118491adf))
+
+# [1.2.0](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/compare/v1.1.1...v1.2.0) (2026-06-30)
+
+
+### Features
+
+* redesign team section - replace instagram with email, equal card heights ([30b66d6](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/commit/30b66d6237f8829d2c476cc80dd411f1ffd503bd))
+
+## [1.1.1](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/compare/v1.1.0...v1.1.1) (2026-06-20)
+
+
+### Bug Fixes
+
+* corregir rutas de imágenes en los datos del portafolio ([cc42909](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/commit/cc4290915e2f54c9527ec95d74ebc0eecb25a247))
+
+# [1.1.0](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/compare/v1.0.0...v1.1.0) (2026-06-20)
 
 
 ### Features
@@ -6,11 +34,12 @@
 * add sharp for image optimization and update portfolio data ([ed6756f](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/commit/ed6756f783d5c854358c6489e93d49a530f3e869))
 * update portfolio data with project info, add repo links and GitHub button ([4f9fdb5](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/commit/4f9fdb5de233158d223324a5a55e1693cde76847))
 
-# 1.0.0-beta.1 (2026-06-20)
+# 1.0.0 (2026-06-20)
 
 
 ### Bug Fixes
 
+* bump node version to 22.14 for semantic-release ([22451d3](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/commit/22451d33dc7eacaf1d5381ea20b83c19aab46936))
 * bump node version to 22.14 for semantic-release ([b3f30b4](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/commit/b3f30b4cce1f4fab76930a7c7cd108b1a5abee4b))
 * corrección de dependencias para email resend ([6517d66](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/commit/6517d6694fcc5c664c300cc5b01922738043523e))
 * corrección para guardado de formulario ([ae82b4c](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/commit/ae82b4c2715ba6d2989b0205b1c086a2141591a2))
@@ -39,4 +68,5 @@
 * remodelacion web estudio camaleon ([7815546](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/commit/78155467a6293d67bf9ed7c5184903cbcc27aebe))
 * Revamp Hero section with enhanced visuals and layout ([39493ea](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/commit/39493ea03beb737349d68d5d42e98eb2ae0f2591))
 * seccion servicios y correcciones varias ([53ea4e3](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/commit/53ea4e3c424c89c77905d087f9ead2489b3d92c8))
+* split portfolio by status, add previews, improve testimonies marquee ([ab088aa](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/commit/ab088aa306fe66af2b22d4bafddcebd651260040))
 * split portfolio by status, add previews, improve testimonies marquee ([256de65](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/commit/256de653fe6e89c2e03c9c992516d49d3052258f))

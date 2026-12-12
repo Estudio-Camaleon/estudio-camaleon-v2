@@ -3,7 +3,8 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { FiLayout, FiSmartphone, FiCheckCircle } from "react-icons/fi";
-import { templatesData, Template } from "@/data/templatesData";
+import { getTemplatesData, Template } from "@/data/templatesData";
+import { useI18n } from "@/i18n/LocaleProvider";
 import TemplatePreviewModal from "./TemplatePreviewModal";
 
 // Swiper
@@ -16,6 +17,8 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 
 export default function TemplatesCatalog() {
+  const { locale, dict } = useI18n();
+  const templatesData = getTemplatesData(locale);
   const whatsappNumber = "5493813583226";
 
   const [selectedTemplate, setSelectedTemplate] = useState<Template | null>(
@@ -27,17 +30,18 @@ export default function TemplatesCatalog() {
       <div className="text-center mb-16">
         <span className="section-badge inline-flex items-center gap-2">
           <FiLayout className="w-3.5 h-3.5" />
-          Estructuras que venden
+          {dict.landingPage.catalogBadge}
         </span>
 
-        <h2 className="title-main text-3xl md:text-5xl mb-4">
-          Elegí la estructura que va a empezar a generarte{" "}
-          <span className="text-primary">clientes en 48 hs</span>
+        <h2 className="title-main text-3xl sm:text-4xl md:text-5xl mb-4">
+          {dict.landingPage.catalogTitle1}{" "}
+          <span className="text-primary">
+            {dict.landingPage.catalogTitleHighlight}
+          </span>
         </h2>
 
         <p className="text-text-secondary max-w-2xl mx-auto text-sm md:text-base">
-          Páginas diseñadas para convertir visitas en consultas reales. Elegís,
-          adaptamos tu marca y salís a vender en 48 hs.
+          {dict.landingPage.catalogSubtitle}
         </p>
       </div>
 
@@ -86,7 +90,7 @@ export default function TemplatesCatalog() {
 
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
                       <span className="text-white text-sm font-bold">
-                        Ver Preview →
+                        {dict.landingPage.viewPreview} →
                       </span>
                     </div>
                   </div>
@@ -125,7 +129,7 @@ export default function TemplatesCatalog() {
                         rel="noopener noreferrer"
                         className="w-full border border-border-dark py-3 rounded-xl text-white text-center hover:border-primary flex items-center justify-center gap-2"
                       >
-                        Ver demo
+                        {dict.landingPage.viewDemo}
                         <span className="translate-x-0 group-hover:translate-x-1 transition-transform">
                           →
                         </span>
@@ -133,12 +137,12 @@ export default function TemplatesCatalog() {
                     )}
 
                     <a
-                      href={`https://wa.me/${whatsappNumber}?text=Hola!%20Quiero%20la%20${tpl.title}`}
+                      href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`${dict.templateModal.whatsapp} ${tpl.title}`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full bg-primary text-bg-dark font-bold py-3 rounded-xl text-center"
                     >
-                      Elegir esta plantilla
+                      {dict.landingPage.chooseTemplate}
                     </a>
                   </div>
                 </div>
@@ -148,10 +152,10 @@ export default function TemplatesCatalog() {
         </Swiper>
 
         {/* NAV */}
-        <button className="swiper-button-prev-custom absolute left-0 top-1/2 -translate-y-1/2">
+        <button className="swiper-button-prev-custom absolute left-0 top-1/2 -translate-y-1/2 hidden md:block">
           ←
         </button>
-        <button className="swiper-button-next-custom absolute right-0 top-1/2 -translate-y-1/2">
+        <button className="swiper-button-next-custom absolute right-0 top-1/2 -translate-y-1/2 hidden md:block">
           →
         </button>
       </div>
@@ -164,7 +168,7 @@ export default function TemplatesCatalog() {
 
       <div className="mt-12 text-center text-sm text-text-secondary">
         <FiSmartphone className="inline text-primary mr-2" />
-        Adaptadas 100% a celular.
+        {dict.landingPage.mobileNote}
       </div>
 
       <style jsx global>{`

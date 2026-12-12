@@ -1,6 +1,8 @@
 "use client";
 
-import { servicesData } from "@/data/services"; // Importamos los datos
+import { getServicesData } from "@/data/services";
+import { useI18n } from "@/i18n/LocaleProvider";
+import { localizedHref } from "@/i18n/config";
 import Link from "next/link";
 import {
   FiGrid,
@@ -20,111 +22,98 @@ const serviceIcons = {
   custom: FiMonitor,
 } as const;
 
+const serviceColors = [
+  "#2ecc70",
+  "#38bdf8",
+  "#f59e0b",
+  "#a78bfa",
+  "#f472b6",
+  "#34d399",
+] as const;
+
 type ServicesProps = {
   showCtas?: boolean;
 };
 
 const Services = ({ showCtas = true }: ServicesProps) => {
+  const { locale, dict } = useI18n();
+  const servicesData = getServicesData(locale);
+
   return (
     <section
       id="servicios"
-      className="relative overflow-hidden py-20 sm:py-24 md:py-32 bg-bg-darker"
+      className="relative overflow-hidden bg-bg-dark py-20 sm:py-24 md:py-32"
     >
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,_rgba(46,204,112,0.16),_transparent_35%),radial-gradient(circle_at_bottom_right,_rgba(46,204,112,0.08),_transparent_30%)]" />
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-px bg-border-dark/80" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        <div className="grid gap-10 xl:grid-cols-[1.05fr_0.95fr] items-start mb-14 sm:mb-16 lg:mb-20">
-          <div className="max-w-3xl">
-            <span className="section-badge">Servicios</span>
-            <h2 className="title-main text-4xl sm:text-5xl lg:text-6xl max-w-3xl leading-[0.95] mb-6">
-              Soluciones digitales con foco en conversión y claridad.
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16 xl:gap-24">
+          <div className="lg:sticky lg:top-32 lg:self-start">
+            <h2 className="title-main max-w-xl text-4xl leading-[0.95] sm:text-5xl lg:text-6xl">
+              {dict.servicesSection.title}
             </h2>
-            <p className="text-text-secondary max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed">
-              Diseñamos y desarrollamos piezas concretas para vender mejor,
-              ordenar procesos y presentar tu marca con una presencia sólida.
+            <p className="mt-6 max-w-md text-base leading-relaxed text-text-secondary sm:text-lg">
+              {dict.servicesSection.subtitle}
             </p>
 
             {showCtas && (
-              <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-4 sm:items-center">
+              <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
                 <Link
-                  href="/contact"
-                  className="cta-button text-center w-full sm:w-auto"
+                  href={localizedHref(locale, "/contact")}
+                  className="cta-button inline-flex w-full items-center justify-center sm:w-auto"
                 >
-                  Solicitar presupuesto
+                  {dict.servicesSection.ctaQuote}
                 </Link>
                 <Link
-                  href="/portfolio"
-                  className="px-8 py-3.5 rounded-xl border border-border-dark bg-white/5 text-white font-bold hover:border-primary hover:text-primary transition-all text-center w-full sm:w-auto"
+                  href={localizedHref(locale, "/portfolio")}
+                  className="inline-flex w-full items-center justify-center rounded-xl border border-border-dark bg-white/5 px-6 py-3.5 font-bold text-white transition-all hover:border-primary hover:text-primary sm:w-auto"
                 >
-                  Ver portafolio
+                  {dict.servicesSection.ctaPortfolio}
                 </Link>
               </div>
             )}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
-            {[
-              { value: "06", label: "servicios principales" },
-              { value: "100%", label: "a medida" },
-              { value: "UX", label: "enfoque en claridad" },
-              { value: "SEO", label: "base lista para crecer" },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="rounded-3xl border border-border-dark bg-surface-dark/70 p-5 sm:p-6 md:p-7 backdrop-blur-sm min-h-[132px] flex flex-col justify-between"
-              >
-                <div className="text-3xl md:text-4xl font-black text-white tracking-tight">
-                  {item.value}
-                </div>
-                <p className="mt-2 text-[11px] sm:text-sm text-text-secondary uppercase tracking-[0.18em] leading-snug">
-                  {item.label}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
+          <ol className="m-0 list-none border-t border-border-dark/80 p-0">
+            {servicesData.map((service, index) => {
+              const Icon = serviceIcons[service.icon];
+              const color = serviceColors[index % serviceColors.length];
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
-          {servicesData.map((service, index) => {
-            const Icon = serviceIcons[service.icon];
-
-            return (
-              <div
-                key={service.title}
-                className="group relative overflow-hidden rounded-[1.75rem] border border-border-dark bg-[linear-gradient(180deg,_rgba(255,255,255,0.05),_rgba(255,255,255,0.02))] p-6 sm:p-8 min-h-[260px] shadow-[0_20px_60px_rgba(0,0,0,0.25)] transition-all duration-500 hover:-translate-y-2 hover:border-primary/60"
-              >
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="relative z-10 flex h-full flex-col">
-                  <div className="flex items-start justify-between gap-4 mb-6 sm:mb-8">
-                    <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-dark transition-all duration-300 shrink-0">
-                      <Icon
-                        className="text-2xl sm:text-3xl"
-                        aria-hidden="true"
-                      />
+              return (
+                <li
+                  key={service.icon}
+                  className="group relative border-b border-border-dark/80 py-7 transition-colors duration-300 hover:bg-white/[0.015] sm:py-8"
+                >
+                  <span
+                    className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 transition-transform duration-500 ease-out group-hover:scale-x-100 motion-reduce:transition-none"
+                    style={{ backgroundColor: color }}
+                    aria-hidden="true"
+                  />
+                  <div className="grid grid-cols-[auto_1fr] items-start gap-x-4 gap-y-3 sm:gap-x-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] md:items-start">
+                    <div
+                      className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                      style={{
+                        color,
+                        borderColor: `${color}40`,
+                        backgroundColor: `${color}14`,
+                      }}
+                    >
+                      <Icon className="text-[20px]" aria-hidden="true" />
                     </div>
-                    <span className="text-[10px] uppercase tracking-[0.35em] text-text-secondary pt-1">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
 
-                  <h3 className="text-xl sm:text-2xl font-black mb-4 text-white tracking-tight">
-                    {service.title}
-                  </h3>
-                  <p className="text-text-secondary leading-relaxed text-sm sm:text-base">
-                    {service.description}
-                  </p>
-
-                  <div className="mt-7 pt-5 border-t border-border-dark/70 flex items-center justify-between gap-4">
-                    <span className="text-[11px] uppercase tracking-[0.25em] text-primary font-bold">
-                      Desarrollo estratégico
-                    </span>
-                    <span className="text-text-secondary text-sm">+</span>
+                    <div className="min-w-0 md:col-span-1">
+                      <h3 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl md:text-[1.7rem]">
+                        {service.title}
+                      </h3>
+                      <p className="mt-3 max-w-xl text-sm leading-relaxed text-text-secondary sm:text-[15px]">
+                        {service.description}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              </div>
-            );
-          })}
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </div>
     </section>

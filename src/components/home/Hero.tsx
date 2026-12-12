@@ -1,94 +1,51 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
-import Image from "next/image";
-import { Zap } from "lucide-react";
+import { useI18n } from "@/i18n/LocaleProvider";
+import { localizedHref } from "@/i18n/config";
+import NeuralVortexCanvas from "./NeuralVortexCanvas";
 
 const Hero = () => {
+  const { locale, dict } = useI18n();
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-bg-dark py-12 sm:py-16 md:py-20 lg:py-0">
-      {/* Video de fondo con overlay optimizado */}
+    <section className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-[#05050A] px-4 pt-20 pb-12 sm:px-6 sm:pt-24 sm:pb-16">
       <div className="absolute inset-0 z-0">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-cover opacity-40"
-          src="/videos/Herocamaleon.webm"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-bg-dark via-bg-dark/90 to-bg-dark/40"></div>
+        <NeuralVortexCanvas />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(5,5,10,0.22)_0%,rgba(5,5,10,0.58)_55%,rgba(5,5,10,0.88)_100%)]" />
+        <div className="pointer-events-none absolute inset-0 [background-image:linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_70%_65%_at_50%_45%,black_25%,transparent_100%)]" />
       </div>
-      <div className="container mx-auto px-4 sm:px-6 md:px-8 relative z-10 py-12 sm:py-16 md:py-20 lg:py-0">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 md:gap-16 items-center">
-          {/* LADO IZQUIERDO: TEXTO Y ACCIONES */}
-          <div className="flex flex-col space-y-6 sm:space-y-7 md:space-y-8 text-center lg:text-left animate-in fade-in slide-in-from-left-8 duration-1000 order-2 lg:order-1">
-            <div>
-              <h1 className="title-main text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl mb-4 sm:mb-5 md:mb-6 leading-[1.2] sm:leading-[1.15] md:leading-[1.1] tracking-tight text-white font-black">
-                Transformamos <br className="hidden sm:block" />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-emerald-300 to-primary">
-                  tu visión digital en reality
-                </span>
-              </h1>
 
-              <p className="text-text-secondary text-sm sm:text-base md:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed font-light px-2 sm:px-0">
-                Diseñamos y desarrollamos soluciones web de clase mundial.
-                Combinamos estrategia, diseño excepcional y código escalable
-                para crear productos que generan impacto real en tu negocio.
-              </p>
-            </div>
+      <div className="relative z-10 mx-auto flex w-full max-w-5xl items-center justify-center">
+        <div className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-white/10 border-t-white/20 bg-[#0A0F0D]/45 p-6 text-center shadow-[0_24px_80px_rgba(0,0,0,0.45)] backdrop-blur-[3px] sm:rounded-3xl sm:p-10 md:p-16">
+          <div className="pointer-events-none absolute left-1/2 top-10 h-72 w-[min(42rem,90vw)] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(16,185,129,0.18)_0%,rgba(110,231,183,0.10)_28%,rgba(16,185,129,0.0)_72%)] blur-2xl" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent" />
 
-            {/* Stats o valores */}
-            <div className="grid grid-cols-3 gap-3 sm:gap-4 md:gap-6 py-4 sm:py-6 md:py-8">
-              <div className="text-center lg:text-left">
-                <div className="text-xl sm:text-2xl md:text-3xl font-bold text-primary">
-                  10+
-                </div>
-                <p className="text-xs sm:text-xs md:text-sm text-text-secondary font-medium">
-                  Proyectos
-                </p>
-              </div>
-              <div className="text-center lg:text-left">
-                <div className="text-xl sm:text-2xl md:text-3xl font-bold text-primary">
-                  100%
-                </div>
-                <p className="text-xs sm:text-xs md:text-sm text-text-secondary font-medium">
-                  Satisfacción
-                </p>
-              </div>
-            </div>
+          <div className="relative">
+            <h1 className="text-3xl font-light leading-[1.12] tracking-tight text-white [text-shadow:0_4px_30px_rgba(0,0,0,0.65)] sm:text-4xl md:text-6xl">
+              <span className="block">{dict.hero.top}</span>
+              <span className="mt-1.5 block text-emerald-100/95 sm:mt-2">
+                {dict.hero.highlight}
+              </span>
+            </h1>
 
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start pt-2 sm:pt-4 md:pt-6">
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:mt-6 sm:text-base md:text-lg">
+              {dict.hero.subtitle}
+            </p>
+
+            <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:mt-10 sm:flex-row sm:items-center sm:gap-4">
               <Link
-                href="/contact"
-                className="cta-button px-6 sm:px-8 py-3 sm:py-4 bg-primary text-bg-dark font-black text-sm sm:text-base rounded-lg hover:scale-105 transition-all shadow-[0_0_30px_rgba(46,204,112,0.3)] active:scale-95 text-center inline-flex items-center justify-center gap-2 group whitespace-nowrap"
+                href={localizedHref(locale, "/contact")}
+                className="inline-flex w-full items-center justify-center rounded-xl bg-[#10B981] px-7 py-3.5 text-sm font-bold tracking-wide text-[#090D0B] shadow-[0_0_25px_rgba(16,185,129,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#34D399] hover:shadow-[0_0_36px_rgba(16,185,129,0.45)] sm:w-auto"
               >
-                Iniciar Proyecto
+                {dict.hero.ctaPrimary}
               </Link>
               <Link
-                href="/landingexpress"
-                className="px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base rounded-lg font-bold border border-primary/30 text-white hover:border-primary/60 hover:bg-primary/5 transition-all text-center backdrop-blur-sm active:scale-95 inline-flex items-center justify-center gap-2 group whitespace-nowrap"
+                href={localizedHref(locale, "/landingexpress")}
+                className="inline-flex w-full items-center justify-center rounded-xl border border-white/30 bg-white/[0.04] px-7 py-3.5 text-sm font-medium tracking-wide text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white/45 hover:bg-white/[0.08] sm:w-auto"
               >
-                <Zap className="w-4 h-4 flex-shrink-0 text-primary group-hover:animate-bounce" />
-                Landing Express
+                {dict.hero.ctaSecondary}
               </Link>
-            </div>
-          </div>
-
-          {/* LADO DERECHO: IMAGEN / MOCKUPS CON EFECTOS */}
-          <div className="relative flex items-center justify-center lg:justify-end animate-in fade-in zoom-in duration-1000 delay-200 order-1 lg:order-2 h-64 sm:h-80 md:h-96 lg:h-auto">
-            {/* Resplandor de fondo mejorado */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] sm:w-[130%] lg:w-[140%] h-[120%] sm:h-[130%] lg:h-[140%] bg-gradient-to-r from-primary/15 to-emerald-400/10 rounded-full blur-[100px] sm:blur-[120px] lg:blur-[140px] -z-10 animate-pulse"></div>
-
-            <div className="relative w-full h-full max-w-none">
-              <Image
-                src="/images/hero/Mockup_hero.png"
-                alt="Proyectos Estudio Camaleón"
-                width={1200}
-                height={800}
-                priority
-                className="w-full h-full object-contain drop-shadow-[0_15px_30px_rgba(46,204,112,0.1)] sm:drop-shadow-[0_20px_40px_rgba(46,204,112,0.12)] md:drop-shadow-[0_25px_50px_rgba(46,204,112,0.15)] lg:drop-shadow-[0_25px_60px_rgba(46,204,112,0.15)] lg:scale-125 origin-center lg:origin-right transition-transform duration-500 hover:drop-shadow-[0_20px_50px_rgba(46,204,112,0.2)] sm:hover:drop-shadow-[0_25px_60px_rgba(46,204,112,0.22)] lg:hover:drop-shadow-[0_30px_70px_rgba(46,204,112,0.25)]"
-              />
             </div>
           </div>
         </div>
