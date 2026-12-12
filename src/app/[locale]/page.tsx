@@ -7,6 +7,7 @@ import TechCarousel from "@/components/home/TechCarousel";
 import Portfolio from "@/components/home/Portfolio";
 import Process from "@/components/home/Process";
 import Footer from "@/components/layout/Footer";
+import ParallaxSection from "@/components/ui/ParallaxSection";
 
 export default function Home() {
   useEffect(() => {
@@ -17,9 +18,15 @@ export default function Home() {
     <main className="bg-bg-dark">
       <Navbar />
       <Hero />
-      <TechCarousel />
-      <Portfolio />
-      <Process />
+      <ParallaxSection distance={40}>
+        <TechCarousel />
+      </ParallaxSection>
+      <ParallaxSection distance={160}>
+        <Portfolio />
+      </ParallaxSection>
+      <ParallaxSection distance={120}>
+        <Process />
+      </ParallaxSection>
       <Footer />
     </main>
   );

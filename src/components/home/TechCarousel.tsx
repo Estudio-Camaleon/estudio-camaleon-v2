@@ -41,29 +41,31 @@ const TechCarousel = () => {
 
   return (
     <section className="py-12 bg-[#050807] border-y border-border-dark overflow-x-hidden overflow-y-visible">
-      <div className="max-w-7xl mx-auto px-6 mb-8">
-        <h3 className="text-center text-text-secondary text-sm font-bold uppercase tracking-widest">
-          {dict.tech.title}
-        </h3>
-      </div>
+      <div className="parallax-layer">
+        <div className="max-w-7xl mx-auto px-6 mb-8">
+          <h3 className="text-center text-text-secondary text-sm font-bold uppercase tracking-widest">
+            {dict.tech.title}
+          </h3>
+        </div>
 
-      <div className="flex overflow-x-hidden overflow-y-visible py-2 md:py-3">
-        <div className="flex w-max gap-10 md:gap-16 animate-tech-scroll whitespace-nowrap px-6 md:px-8 items-center">
-          {list.map((tech, index) => (
-            <div
-              key={`${tech.name}-${index}`}
-              className="flex flex-col items-center justify-center gap-3 cursor-default shrink-0"
-              aria-label={tech.name}
-              title={tech.name}
-            >
-              <div className="w-12 h-12 md:w-14 md:h-14 p-0.5 flex items-center justify-center opacity-90 hover:opacity-100 transition-transform duration-300 hover:scale-110">
-                <tech.Icon className={`w-full h-full ${tech.className}`} aria-hidden="true" />
+        <div className="flex overflow-x-hidden overflow-y-visible py-2 md:py-3">
+          <div className="flex w-max gap-10 md:gap-16 animate-tech-scroll whitespace-nowrap px-6 md:px-8 items-center">
+            {list.map((tech, index) => (
+              <div
+                key={`${tech.name}-${index}`}
+                className="flex flex-col items-center justify-center gap-3 cursor-default shrink-0"
+                aria-label={tech.name}
+                title={tech.name}
+              >
+                <div className="w-12 h-12 md:w-14 md:h-14 p-0.5 flex items-center justify-center opacity-90 hover:opacity-100 transition-transform duration-300 hover:scale-110">
+                  <tech.Icon className={`w-full h-full ${tech.className}`} aria-hidden="true" />
+                </div>
+                <span className="text-[10px] md:text-[11px] font-semibold uppercase tracking-wider text-text-secondary/70 whitespace-nowrap">
+                  {tech.name}
+                </span>
               </div>
-              <span className="text-[10px] md:text-[11px] font-semibold uppercase tracking-wider text-text-secondary/70 whitespace-nowrap">
-                {tech.name}
-              </span>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

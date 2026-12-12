@@ -26,7 +26,7 @@ export default function Portfolio() {
       id="portfolio"
       className="py-24 bg-bg-dark relative overflow-hidden"
     >
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="parallax-layer container mx-auto px-6 relative z-10">
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
           <div className="max-w-2xl">
             <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/45">

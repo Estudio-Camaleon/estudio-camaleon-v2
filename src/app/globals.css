@@ -148,3 +148,36 @@ nav [class*="glare"]::after {
   opacity: 0 !important;
   transform: none !important;
 }
+
+/* Parallax entre secciones (scroll-driven animations) */
+.parallax-section {
+  /* Timeline basada en la visibilidad de la sección, para que el
+     contenido interno se mueva mientras el fondo queda fijo. */
+  view-timeline-name: --parallax-view;
+  view-timeline-axis: block;
+}
+
+@supports (animation-timeline: view()) {
+  .parallax-layer {
+    animation: parallax-layer-shift linear both;
+    animation-timeline: --parallax-view;
+    animation-range: entry 0% exit 100%;
+    will-change: transform;
+  }
+}
+
+@keyframes parallax-layer-shift {
+  from {
+    transform: translate3d(0, calc(var(--parallax-distance, 70px) / 2), 0);
+  }
+  to {
+    transform: translate3d(0, calc(var(--parallax-distance, 70px) / -2), 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax-layer {
+    animation: none !important;
+    transform: none !important;
+  }
+}
