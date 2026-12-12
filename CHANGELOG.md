@@ -1,3 +1,15 @@
+# [1.3.0-beta.1](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/compare/v1.2.2...v1.3.0-beta.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **metadata:** favicon propio en SVG e ICO ([03d417c](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/commit/03d417c46a986dffc9abe0a7621918a656f9f3c2))
+
+
+### Features
+
+* **home:** parallax sutil entre secciones ([f4a998e](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/commit/f4a998e39cd084259dae0a73349ac95b24d6377c))
+
 ## [1.2.2](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/compare/v1.2.1...v1.2.2) (2026-09-14)
 
 
