@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import path from "node:path";
 import bundleAnalyzer from "@next/bundle-analyzer";
 
 const withBundleAnalyzer = bundleAnalyzer({
@@ -9,7 +10,7 @@ const nextConfig: NextConfig = {
   //  CORRECTO: Movido al nivel superior y renombrado a 'turbopack'
   // Esto define la raíz del proyecto correctamente y silencia la advertencia de múltiples lockfiles.
   turbopack: {
-    root: ".",
+    root: path.resolve(process.cwd()),
   },
 
   experimental: {

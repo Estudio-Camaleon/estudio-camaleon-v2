@@ -1,4 +1,4 @@
-﻿import type { Locale } from "@/i18n/config";
+import type { Locale } from "@/i18n/config";
 
 export interface Project {
   title: string;
@@ -43,8 +43,8 @@ const rawPortfolioData: RawProject[] = [
     category: { es: "SaaS / Gastronomía", en: "SaaS / Food & Dining" },
     img: "/images/proyectos/covers/Neo_portada.webp",
     imgLaptop:
-      "/images/proyectos/preview/neo/desktop/neo-gastronomia-deskopt.png",
-    imgMobile: "/images/proyectos/preview/neo/mobile/neo-gastronomia-movil.png",
+      "/images/proyectos/preview/neo/desktop/neo-gastronomia-deskopt.webp",
+    imgMobile: "/images/proyectos/preview/neo/mobile/neo-gastronomia-movil.webp",
     link: "",
     repo: "https://github.com/Estudio-Camaleon/Neo-Gastronomia",
     status: "development",
@@ -63,9 +63,9 @@ const rawPortfolioData: RawProject[] = [
     category: { es: "Web App / Eventos", en: "Web App / Events" },
     img: "/images/proyectos/covers/MundoAnimeTucumanPortada.webp",
     imgLaptop:
-      "/images/proyectos/preview/mundoanime/desktop/DesktopMundoAnime.png",
+      "/images/proyectos/preview/mundoanime/desktop/DesktopMundoAnime.webp",
     imgMobile:
-      "/images/proyectos/preview/mundoanime/mobile/MobileMundoAnime.png",
+      "/images/proyectos/preview/mundoanime/mobile/MobileMundoAnime.webp",
     link: "https://mundoanimeok.com.ar",
     repo: "https://github.com/Estudio-Camaleon/MAT-frontend",
     status: "completed",
@@ -83,8 +83,8 @@ const rawPortfolioData: RawProject[] = [
     },
     category: { es: "SaaS / Link-in-Bio", en: "SaaS / Link-in-Bio" },
     img: "/images/proyectos/covers/LynxbioPortada.webp",
-    imgLaptop: "/images/proyectos/preview/lynxbio/desktop/DesktopLynxBio.png",
-    imgMobile: "/images/proyectos/preview/lynxbio/mobile/MobileLynxBio.png",
+    imgLaptop: "/images/proyectos/preview/lynxbio/desktop/DesktopLynxBio.webp",
+    imgMobile: "/images/proyectos/preview/lynxbio/mobile/MobileLynxBio.webp",
     link: "",
     repo: "https://github.com/LynxWiLd/Frontend-LynxBio",
     status: "development",
@@ -102,8 +102,8 @@ const rawPortfolioData: RawProject[] = [
     },
     category: { es: "E-commerce", en: "E-commerce" },
     img: "/images/proyectos/covers/Portada_Upiti_portfolio.webp",
-    imgLaptop: "/images/proyectos/preview/upiti/desktop/DesktopUpiti.png",
-    imgMobile: "/images/proyectos/preview/upiti/mobile/MobileUpiti.png",
+    imgLaptop: "/images/proyectos/preview/upiti/desktop/DesktopUpiti.webp",
+    imgMobile: "/images/proyectos/preview/upiti/mobile/MobileUpiti.webp",
     link: "",
     repo: "https://github.com/Estudio-Camaleon/tienda-upiti",
     status: "completed",

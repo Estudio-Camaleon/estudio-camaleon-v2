@@ -28,7 +28,7 @@ const rawTemplatesData: RawTemplate[] = [
       en: "Template 01 — Corporate & Services",
     },
     tag: { es: "Alta Conversión", en: "High Conversion" },
-    image: "/images/templates/template-01.png",
+    image: "/images/templates/template-01.webp",
     demoUrl: "https://example-templates-02.netlify.app/",
     description: {
       es: "Estructura limpia y corporativa con secciones enfocadas en transmitir autoridad, optimizar embudos de captura y presentar servicios de manera minimalista.",
@@ -46,7 +46,7 @@ const rawTemplatesData: RawTemplate[] = [
       en: "Template 02 — E-Commerce Express",
     },
     tag: { es: "Ventas Rápidas", en: "Fast Sales" },
-    image: "/images/templates/template-02.png",
+    image: "/images/templates/template-02.webp",
     demoUrl: "https://example-templates-03.netlify.app/",
     description: {
       es: "Catálogo ágil diseñado para destacar productos estrella, integrar botones de acción directos a WhatsApp y maximizar la tasa de conversión móvil.",
@@ -64,7 +64,7 @@ const rawTemplatesData: RawTemplate[] = [
       en: "Template 03 — Creative Portfolio",
     },
     tag: { es: "Diseño Premium", en: "Premium Design" },
-    image: "/images/templates/template-03.png",
+    image: "/images/templates/template-03.webp",
     demoUrl: "https://example-templates-04.netlify.app/",
     description: {
       es: "Layout de alto impacto visual y tipográfico, ideal para agencias, profesionales independientes o creadores que buscan un portafolio asimétrico elegante.",
