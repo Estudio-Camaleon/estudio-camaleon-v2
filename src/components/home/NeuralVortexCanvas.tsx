@@ -19,6 +19,7 @@ uniform vec2 u_resolution;
 uniform float u_time;
 uniform vec2 u_mouse; // 0..1
 uniform float u_intensity;
+uniform float u_mobile; // 0.0 desktop, 1.0 mobile
 
 vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
 vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
@@ -53,7 +54,9 @@ float fbm(vec2 p) {
   float v = 0.0;
   float a = 0.55;
   mat2 m = mat2(0.80, 0.60, -0.60, 0.80);
+  int octaves = u_mobile > 0.5 ? 3 : 5;
   for (int i = 0; i < 5; i++) {
+    if (i >= octaves) break;
     v += a * snoise(p);
     p = m * p * 2.0;
     a *= 0.55;
@@ -66,14 +69,13 @@ void main() {
   vec2 p = uv * 2.0 - 1.0;
   p.x *= u_resolution.x / u_resolution.y;
 
-  // mouse influence in same space
+  // mouse / focal point in same space
   vec2 m = u_mouse * 2.0 - 1.0;
   m.x *= u_resolution.x / u_resolution.y;
   vec2 toMouse = p - m;
   float mouseDist = length(toMouse);
-  float mouseField = exp(-mouseDist * 1.4) * u_intensity;
 
-  float t = u_time * 0.18;
+  float t = u_time * (u_mobile > 0.5 ? 0.13 : 0.18);
 
   // domain warping (Inigo Quilez style)
   vec2 q = vec2(0.0);
@@ -86,14 +88,15 @@ void main() {
 
   float f = fbm(p * 1.2 + 2.2 * r + t * 0.15);
 
-  // vortex swirl around focal point (mouse/autonomous)
+  // vortex swirl around focal point
   float angle = atan(toMouse.y, toMouse.x);
   float swirl = sin(angle * 3.0 + t * 1.2 - mouseDist * 3.0) * exp(-mouseDist * 0.9);
   f += swirl * 0.18 * (0.4 + u_intensity * 0.8);
 
-  // energy ridges
+  // energy ridges (slightly calmer on mobile for text legibility)
+  float ridgeScale = u_mobile > 0.5 ? 0.68 : 1.0;
   float ridges = 1.0 - abs(sin(f * 3.2 + length(r) * 2.2 - t * 0.8));
-  ridges = pow(ridges, 3.0);
+  ridges = pow(ridges, 3.0) * ridgeScale;
   float glow = smoothstep(0.2, 1.2, f) * 0.55 + ridges * 0.9;
 
   // color palette (greens)
@@ -107,17 +110,17 @@ void main() {
   col = mix(col, greenB, clamp(length(q) * 0.55, 0.0, 1.0) * 0.9);
   col = mix(col, greenA, clamp(glow * 0.55, 0.0, 1.0));
   col += greenA * ridges * 0.55;
-  col += neon * pow(ridges, 2.0) * 0.35;
-  col += cyan * pow(ridges, 5.0) * 0.25;
+  col += neon * pow(ridges, 2.0) * (u_mobile > 0.5 ? 0.2 : 0.35);
+  col += cyan * pow(ridges, 5.0) * (u_mobile > 0.5 ? 0.12 : 0.25);
 
-  // focal light near mouse
+  // focal light near pointer
   float core = exp(-mouseDist * 2.2) * (0.18 + 0.22 * u_intensity);
   float halo = exp(-mouseDist * 0.9) * 0.12;
   col += greenA * halo + neon * core;
 
   // subtle vignette
   float vign = smoothstep(1.45, 0.25, length(p * vec2(0.85, 1.0)));
-  col *= mix(0.55, 1.0, vign);
+  col *= mix(u_mobile > 0.5 ? 0.45 : 0.55, 1.0, vign);
 
   // tone
   col = col / (col + vec3(0.85));
@@ -140,7 +143,14 @@ function createShader(gl: WebGLRenderingContext, type: number, source: string) {
   return shader;
 }
 
-function drawFallback(ctx: CanvasRenderingContext2D, w: number, h: number, t: number, mx: number, my: number) {
+function drawFallback(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  t: number,
+  mx: number,
+  my: number
+) {
   ctx.clearRect(0, 0, w, h);
   const bg = ctx.createLinearGradient(0, 0, w, h);
   bg.addColorStop(0, "#05050a");
@@ -152,7 +162,10 @@ function drawFallback(ctx: CanvasRenderingContext2D, w: number, h: number, t: nu
     const y = h * (0.25 + 0.5 * (1 - my)) + Math.sin(t * 0.2 + i * 1.3) * h * 0.16;
     const r = Math.min(w, h) * (0.28 + i * 0.08);
     const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, `rgba(${40 + i * 15}, ${180 - i * 10}, ${100 + i * 10}, ${0.22 - i * 0.025})`);
+    g.addColorStop(
+      0,
+      `rgba(${40 + i * 15}, ${180 - i * 10}, ${100 + i * 10}, ${0.22 - i * 0.025})`
+    );
     g.addColorStop(1, "rgba(5,5,10,0)");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
@@ -166,41 +179,135 @@ export default function NeuralVortexCanvas() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const gl = canvas.getContext("webgl", { antialias: false, alpha: false, premultipliedAlpha: false });
-    if (!gl) {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const start2DFallback = () => {
       const ctx = canvas.getContext("2d");
-      if (!ctx) return;
+      if (!ctx) return () => {};
       let raf = 0;
-      let w = 0; let h = 0; let dpr = 1;
-      let mx = 0.5; let my = 0.5; let tx = 0.5; let ty = 0.5;
-      const resize = () => {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = canvas.clientWidth; h = canvas.clientHeight;
+      let w = 0;
+      let h = 0;
+      let dpr = 1;
+      const mx = 0.5;
+      const my = 0.5;
+      let curX = 0.5;
+      let curY = 0.5;
+      let tx = 0.5;
+      let ty = 0.5;
+
+      const resize2D = () => {
+        const cw = canvas.clientWidth;
+        const ch = canvas.clientHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, cw < 768 ? 1.5 : 2);
+        w = cw;
+        h = ch;
         const nw = Math.max(1, Math.floor(w * dpr));
         const nh = Math.max(1, Math.floor(h * dpr));
-        if (canvas.width !== nw || canvas.height !== nh) { canvas.width = nw; canvas.height = nh; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+        if (canvas.width !== nw || canvas.height !== nh) {
+          canvas.width = nw;
+          canvas.height = nh;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
       };
-      const onMove = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); tx = (e.clientX - r.left) / Math.max(r.width, 1); ty = (e.clientY - r.top) / Math.max(r.height, 1); };
+
+      const onMove = (e: PointerEvent) => {
+        if (e.pointerType !== "mouse") return;
+        const r = canvas.getBoundingClientRect();
+        tx = (e.clientX - r.left) / Math.max(r.width, 1);
+        ty = (e.clientY - r.top) / Math.max(r.height, 1);
+      };
+
       window.addEventListener("pointermove", onMove, { passive: true });
-      const ro = new ResizeObserver(resize); ro.observe(canvas); resize();
+      const ro = new ResizeObserver(resize2D);
+      ro.observe(canvas);
+      resize2D();
+
       const start = performance.now();
-      const loop = (now: number) => { resize(); mx += (tx - mx) * 0.05; my += (ty - my) * 0.05; drawFallback(ctx, w, h, (now - start) / 1000, mx, my); raf = requestAnimationFrame(loop); };
-      raf = requestAnimationFrame(loop);
-      return () => { cancelAnimationFrame(raf); window.removeEventListener("pointermove", onMove); ro.disconnect(); };
+      let running = false;
+
+      const draw2DFrame = (now: number) => {
+        const t = (now - start) / 1000;
+        const idleTx = w < 768 ? mx : tx;
+        const idleTy = w < 768 ? my : ty;
+        curX += (idleTx - curX) * 0.05;
+        curY += (idleTy - curY) * 0.05;
+        drawFallback(ctx, Math.max(1, w), Math.max(1, h), t, curX, curY);
+      };
+
+      const loop = (now: number) => {
+        if (!running) return;
+        draw2DFrame(now);
+        raf = requestAnimationFrame(loop);
+      };
+
+      const stop = () => {
+        running = false;
+        cancelAnimationFrame(raf);
+      };
+
+      const startLoop = () => {
+        if (running || prefersReduced.matches) return;
+        running = true;
+        raf = requestAnimationFrame(loop);
+      };
+
+      const onVisibility = () => {
+        if (document.hidden) stop();
+        else if (!prefersReduced.matches) startLoop();
+      };
+
+      const onMotion = () => {
+        if (prefersReduced.matches) {
+          stop();
+          draw2DFrame(performance.now());
+        } else if (!document.hidden) {
+          startLoop();
+        }
+      };
+
+      document.addEventListener("visibilitychange", onVisibility);
+      prefersReduced.addEventListener("change", onMotion);
+
+      if (prefersReduced.matches) draw2DFrame(performance.now());
+      else startLoop();
+
+      return () => {
+        stop();
+        document.removeEventListener("visibilitychange", onVisibility);
+        prefersReduced.removeEventListener("change", onMotion);
+        window.removeEventListener("pointermove", onMove);
+        ro.disconnect();
+      };
+    };
+
+    const gl = canvas.getContext("webgl", {
+      antialias: false,
+      alpha: false,
+      premultipliedAlpha: false,
+    });
+    if (!gl) {
+      return start2DFallback();
     }
 
     const vs = createShader(gl, gl.VERTEX_SHADER, VERT);
     const fs = createShader(gl, gl.FRAGMENT_SHADER, FRAG);
-    if (!vs || !fs) return;
+    const program = vs && fs ? gl.createProgram() : null;
 
-    const program = gl.createProgram();
-    if (!program) return;
+    if (!vs || !fs || !program) {
+      if (vs) gl.deleteShader(vs);
+      if (fs) gl.deleteShader(fs);
+      return start2DFallback();
+    }
+
     gl.attachShader(program, vs);
     gl.attachShader(program, fs);
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
       console.error(gl.getProgramInfoLog(program));
-      return;
+      gl.deleteProgram(program);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+      return start2DFallback();
     }
     gl.useProgram(program);
 
@@ -220,15 +327,19 @@ export default function NeuralVortexCanvas() {
     const uTime = gl.getUniformLocation(program, "u_time");
     const uMouse = gl.getUniformLocation(program, "u_mouse");
     const uIntensity = gl.getUniformLocation(program, "u_intensity");
+    const uMobile = gl.getUniformLocation(program, "u_mobile");
 
     let width = 0;
     let height = 0;
-    let dpr = 1;
+    let isMobile = false;
 
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = canvas.clientWidth;
-      height = canvas.clientHeight;
+      const cw = canvas.clientWidth;
+      const ch = canvas.clientHeight;
+      isMobile = cw < 768;
+      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
+      width = Math.max(1, cw);
+      height = Math.max(1, ch);
       const w = Math.max(1, Math.floor(width * dpr));
       const h = Math.max(1, Math.floor(height * dpr));
       if (canvas.width !== w || canvas.height !== h) {
@@ -238,7 +349,6 @@ export default function NeuralVortexCanvas() {
       }
     };
 
-    // mouse with lerp
     let targetX = 0.5;
     let targetY = 0.5;
     let mouseX = 0.5;
@@ -248,6 +358,7 @@ export default function NeuralVortexCanvas() {
     let lastMove = performance.now();
 
     const handlePointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
       const rect = canvas.getBoundingClientRect();
       targetX = (e.clientX - rect.left) / Math.max(rect.width, 1);
       targetY = 1.0 - (e.clientY - rect.top) / Math.max(rect.height, 1);
@@ -266,25 +377,27 @@ export default function NeuralVortexCanvas() {
     ro.observe(canvas);
     resize();
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-
     let raf = 0;
     const start = performance.now();
     let running = false;
 
     const drawFrame = (now: number) => {
-      resize();
       const t = (now - start) / 1000;
 
-      // autonomous motion when idle
-      const idle = (now - lastMove) / 1000;
-      if (idle > 1.2) {
-        targetX = 0.5 + Math.cos(t * 0.25) * 0.18 + Math.sin(t * 0.11) * 0.06;
-        targetY = 0.5 + Math.sin(t * 0.22) * 0.14 + Math.cos(t * 0.09) * 0.05;
-        targetIntensity = 0.45;
+      if (isMobile) {
+        // Keep focus calm and centered on mobile so text stays easy to read
+        targetX = 0.5 + Math.cos(t * 0.14) * 0.06;
+        targetY = 0.52 + Math.sin(t * 0.12) * 0.05;
+        targetIntensity = 0.22;
+      } else {
+        const idle = (now - lastMove) / 1000;
+        if (idle > 1.2) {
+          targetX = 0.5 + Math.cos(t * 0.25) * 0.18 + Math.sin(t * 0.11) * 0.06;
+          targetY = 0.5 + Math.sin(t * 0.22) * 0.14 + Math.cos(t * 0.09) * 0.05;
+          targetIntensity = 0.45;
+        }
       }
 
-      // smooth lerp
       mouseX += (targetX - mouseX) * 0.045;
       mouseY += (targetY - mouseY) * 0.045;
       intensity += (targetIntensity - intensity) * 0.04;
@@ -293,6 +406,7 @@ export default function NeuralVortexCanvas() {
       gl.uniform1f(uTime, t);
       gl.uniform2f(uMouse, mouseX, mouseY);
       gl.uniform1f(uIntensity, intensity);
+      gl.uniform1f(uMobile, isMobile ? 1.0 : 0.0);
 
       gl.drawArrays(gl.TRIANGLES, 0, 6);
     };
