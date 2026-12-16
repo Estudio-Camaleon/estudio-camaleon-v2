@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useMemo } from "react";
+import React, { createContext, useContext, useEffect, useMemo } from "react";
 import { defaultLocale, type Locale } from "./config";
 import { dictionaries, type Dictionary } from "./dictionaries";
 
@@ -22,6 +22,16 @@ export function LocaleProvider({
     () => ({ locale, dict: dictionaries[locale] }),
     [locale],
   );
+
+  useEffect(() => {
+    const blockImageDrag = (event: DragEvent) => {
+      if (event.target instanceof HTMLImageElement) {
+        event.preventDefault();
+      }
+    };
+    document.addEventListener("dragstart", blockImageDrag);
+    return () => document.removeEventListener("dragstart", blockImageDrag);
+  }, []);
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }

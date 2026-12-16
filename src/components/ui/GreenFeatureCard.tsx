@@ -5,11 +5,14 @@ MIT License, Copyright (c) gharsh11032000 (Harsh Gupta)
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 
 type GreenFeatureCardProps = {
   title?: string;
   description?: string;
   icon?: React.ReactNode;
+  image?: { src: string; alt: string };
+  imageFit?: "cover" | "contain";
   children?: React.ReactNode;
   className?: string;
   onClick?: () => void;
@@ -19,6 +22,8 @@ export function GreenFeatureCard({
   title,
   description,
   icon,
+  image,
+  imageFit = "cover",
   children,
   className = "",
   onClick,
@@ -49,20 +54,40 @@ export function GreenFeatureCard({
         className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[radial-gradient(ellipse_75%_65%_at_50%_0%,rgba(34,197,94,0.18),transparent_75%)] transition-opacity duration-[600ms] ease-[cubic-bezier(0.175,0.885,0.32,1.275)] group-hover:opacity-100 group-data-[open=true]:opacity-100"
       />
 
-      {/* Vista frontal: ícono + título breve visible en reposo */}
-      <div className="relative z-10 flex w-full flex-col items-center justify-center gap-3">
-        {icon ? (
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#22C55E]/25 bg-[#10B981]/10 text-[#34D399] shadow-[0_0_18px_rgba(16,185,129,0.16)] transition-all duration-[600ms] ease-[cubic-bezier(0.175,0.885,0.32,1.275)] group-hover:scale-0 group-hover:opacity-0 group-focus-visible:scale-0 group-focus-visible:opacity-0 group-data-[open=true]:scale-0 group-data-[open=true]:opacity-0 [&_svg]:h-7 [&_svg]:w-7">
-            {icon}
-          </div>
-        ) : null}
+      {/* Vista frontal: imagen a tamaño card o ícono + título breve */}
+      {image ? (
+        <div className="absolute inset-0 z-10 overflow-hidden rounded-[14px]">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            sizes="(min-width: 1280px) 18vw, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+            className={`${
+              imageFit === "contain"
+                ? "object-contain p-8 sm:p-10"
+                : "object-cover"
+            } transition-transform duration-[600ms] ease-[cubic-bezier(0.175,0.885,0.32,1.275)] group-hover:scale-105`}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-[#22C55E]/20"
+          />
+        </div>
+      ) : (
+        <div className="relative z-10 flex w-full flex-col items-center justify-center gap-3">
+          {icon ? (
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#22C55E]/25 bg-[#10B981]/10 text-[#34D399] shadow-[0_0_18px_rgba(16,185,129,0.16)] transition-all duration-[600ms] ease-[cubic-bezier(0.175,0.885,0.32,1.275)] group-hover:scale-0 group-hover:opacity-0 group-focus-visible:scale-0 group-focus-visible:opacity-0 group-data-[open=true]:scale-0 group-data-[open=true]:opacity-0 [&_svg]:h-7 [&_svg]:w-7">
+              {icon}
+            </div>
+          ) : null}
 
-        {title ? (
-          <span className="text-sm font-bold tracking-tight text-white/90 transition-all duration-[600ms] ease-[cubic-bezier(0.175,0.885,0.32,1.275)] group-hover:translate-y-2 group-hover:opacity-0 group-data-[open=true]:translate-y-2 group-data-[open=true]:opacity-0 sm:text-base">
-            {title}
-          </span>
-        ) : null}
-      </div>
+          {title ? (
+            <span className="text-sm font-bold tracking-tight text-white/90 transition-all duration-[600ms] ease-[cubic-bezier(0.175,0.885,0.32,1.275)] group-hover:translate-y-2 group-hover:opacity-0 group-data-[open=true]:translate-y-2 group-data-[open=true]:opacity-0 sm:text-base">
+              {title}
+            </span>
+          ) : null}
+        </div>
+      )}
 
       {/* Panel abatible 3D desde la base (réplica del efecto rotateX(-90deg) -> 0deg) */}
       <div

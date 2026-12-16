@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useRef } from "react";
 import { useForm } from "react-hook-form";
@@ -168,7 +168,7 @@ const ProfessionalContactForm = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <label className="text-[10px] font-semibold text-[#06140d] uppercase tracking-widest ml-1">
+          <label className="text-[10px] font-semibold text-white/70 uppercase tracking-widest ml-1">
             {f.fullName}
           </label>
           <input
@@ -177,12 +177,12 @@ const ProfessionalContactForm = () => {
             className={`w-full bg-[#0a140f] border rounded-xl p-3.5 text-white placeholder:text-neutral-400 outline-none transition-all text-sm ${
               errors.fullName
                 ? "border-red-600 focus:border-red-500"
-                : "border-black/30 focus:border-[#22c55e]/70"
+                : "border-white/10 focus:border-[#22c55e]/70"
             }`}
             placeholder={f.fullNamePlaceholder}
             {...register("fullName", {
               required: f.fullNameRequired,
-              maxLength: { value: 30, message: "Máximo 30 caracteres" },
+              maxLength: { value: 30, message: "M�ximo 30 caracteres" },
               setValueAs: (v) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, 30) : v),
             })}
           />
@@ -194,7 +194,7 @@ const ProfessionalContactForm = () => {
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[10px] font-semibold text-[#06140d] uppercase tracking-widest ml-1">
+          <label className="text-[10px] font-semibold text-white/70 uppercase tracking-widest ml-1">
             {f.email}
           </label>
           <input
@@ -203,12 +203,12 @@ const ProfessionalContactForm = () => {
             className={`w-full bg-[#0a140f] border rounded-xl p-3.5 text-white placeholder:text-neutral-400 outline-none transition-all text-sm ${
               errors.email
                 ? "border-red-600 focus:border-red-500"
-                : "border-black/30 focus:border-[#22c55e]/70"
+                : "border-white/10 focus:border-[#22c55e]/70"
             }`}
             placeholder={f.emailPlaceholder}
             {...register("email", {
               required: f.emailRequired,
-              maxLength: { value: 40, message: "Máximo 40 caracteres" },
+              maxLength: { value: 40, message: "M�ximo 40 caracteres" },
               pattern: {
                 value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
                 message: f.emailInvalid,
@@ -226,12 +226,12 @@ const ProfessionalContactForm = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <label className="text-[10px] font-semibold text-[#06140d] uppercase tracking-widest ml-1">
+          <label className="text-[10px] font-semibold text-white/70 uppercase tracking-widest ml-1">
             {f.phone}
           </label>
           <div className="flex gap-2">
             <select
-              className="bg-[#0a140f] border border-black/30 rounded-xl px-2 text-xs text-white focus:border-[#22c55e]/70 outline-none cursor-pointer"
+              className="bg-[#0a140f] border border-white/10 rounded-xl px-2 text-xs text-white focus:border-[#22c55e]/70 outline-none cursor-pointer"
               {...register("phoneRegion")}
             >
               <option value="+54 (AR)">AR</option>
@@ -246,12 +246,12 @@ const ProfessionalContactForm = () => {
               className={`flex-1 bg-[#0a140f] border rounded-xl p-3.5 text-white placeholder:text-neutral-400 outline-none text-sm ${
                 errors.phone
                   ? "border-red-600 focus:border-red-500"
-                  : "border-black/30 focus:border-[#22c55e]/70"
+                  : "border-white/10 focus:border-[#22c55e]/70"
               }`}
               placeholder="11 2233 4455"
               {...register("phone", {
                 required: f.phoneRequired,
-                maxLength: { value: 15, message: "Máximo 15 dígitos" },
+                maxLength: { value: 15, message: "M�ximo 15 d�gitos" },
                 setValueAs: (v) => (typeof v === "string" ? v.replace(/\D/g, "").slice(0, 15) : v),
               })}
             />
@@ -264,16 +264,16 @@ const ProfessionalContactForm = () => {
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[10px] font-semibold text-[#06140d] uppercase tracking-widest ml-1">
+          <label className="text-[10px] font-semibold text-white/70 uppercase tracking-widest ml-1">
             {f.company}
           </label>
           <input
             type="text"
             maxLength={30}
-            className="w-full bg-[#0a140f] border border-black/30 rounded-xl p-3.5 text-white placeholder:text-neutral-400 focus:border-[#22c55e]/70 outline-none transition-all text-sm"
+            className="w-full bg-[#0a140f] border border-white/10 rounded-xl p-3.5 text-white placeholder:text-neutral-400 focus:border-[#22c55e]/70 outline-none transition-all text-sm"
             placeholder={f.companyPlaceholder}
             {...register("company", {
-              maxLength: { value: 30, message: "Máximo 30 caracteres" },
+              maxLength: { value: 30, message: "M�ximo 30 caracteres" },
               setValueAs: (v) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, 30) : v),
             })}
           />
@@ -282,12 +282,12 @@ const ProfessionalContactForm = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <label className="text-[10px] font-semibold text-[#06140d] uppercase tracking-widest ml-1">
+          <label className="text-[10px] font-semibold text-white/70 uppercase tracking-widest ml-1">
             {f.projectType}
           </label>
           <select
             className={`w-full bg-[#0a140f] border rounded-xl p-3.5 text-white focus:border-[#22c55e]/70 outline-none text-sm cursor-pointer ${
-              errors.projectType ? "border-red-600" : "border-black/30"
+              errors.projectType ? "border-red-600" : "border-white/10"
             }`}
             {...register("projectType", { required: f.projectTypeRequired })}
           >
@@ -306,12 +306,12 @@ const ProfessionalContactForm = () => {
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[10px] font-semibold text-[#06140d] uppercase tracking-widest ml-1">
+          <label className="text-[10px] font-semibold text-white/70 uppercase tracking-widest ml-1">
             {f.budget}
           </label>
           <select
             className={`w-full bg-[#0a140f] border rounded-xl p-3.5 text-white focus:border-[#22c55e]/70 outline-none text-sm cursor-pointer ${
-              errors.estimatedBudget ? "border-red-600" : "border-black/30"
+              errors.estimatedBudget ? "border-red-600" : "border-white/10"
             }`}
             {...register("estimatedBudget", {
               required: f.budgetRequired,
@@ -333,12 +333,12 @@ const ProfessionalContactForm = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <label className="text-[10px] font-semibold text-[#06140d] uppercase tracking-widest ml-1">
+          <label className="text-[10px] font-semibold text-white/70 uppercase tracking-widest ml-1">
             {f.deadline}
           </label>
           <select
             className={`w-full bg-[#0a140f] border rounded-xl p-3.5 text-white focus:border-[#22c55e]/70 outline-none text-sm cursor-pointer ${
-              errors.deliveryDeadline ? "border-red-600" : "border-black/30"
+              errors.deliveryDeadline ? "border-red-600" : "border-white/10"
             }`}
             {...register("deliveryDeadline", {
               required: f.deadlineRequired,
@@ -358,12 +358,12 @@ const ProfessionalContactForm = () => {
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[10px] font-semibold text-[#06140d] uppercase tracking-widest ml-1">
+          <label className="text-[10px] font-semibold text-white/70 uppercase tracking-widest ml-1">
             {f.codeBase}
           </label>
           <select
             className={`w-full bg-[#0a140f] border rounded-xl p-3.5 text-white focus:border-[#22c55e]/70 outline-none text-sm cursor-pointer ${
-              errors.hasCodeBase ? "border-red-600" : "border-black/30"
+              errors.hasCodeBase ? "border-red-600" : "border-white/10"
             }`}
             {...register("hasCodeBase", {
               required: f.codeBaseRequired,
@@ -386,12 +386,12 @@ const ProfessionalContactForm = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <label className="text-[10px] font-semibold text-[#06140d] uppercase tracking-widest ml-1">
+          <label className="text-[10px] font-semibold text-white/70 uppercase tracking-widest ml-1">
             {f.domain}
           </label>
           <select
             className={`w-full bg-[#0a140f] border rounded-xl p-3.5 text-white focus:border-[#22c55e]/70 outline-none text-sm cursor-pointer ${
-              errors.hasDomain ? "border-red-600" : "border-black/30"
+              errors.hasDomain ? "border-red-600" : "border-white/10"
             }`}
             {...register("hasDomain", {
               required: f.domainRequired,
@@ -409,12 +409,12 @@ const ProfessionalContactForm = () => {
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[10px] font-semibold text-[#06140d] uppercase tracking-widest ml-1">
+          <label className="text-[10px] font-semibold text-white/70 uppercase tracking-widest ml-1">
             {f.howKnow}
           </label>
           <select
             className={`w-full bg-[#0a140f] border rounded-xl p-3.5 text-white focus:border-[#22c55e]/70 outline-none text-sm cursor-pointer ${
-              errors.howDidYouKnowUs ? "border-red-600" : "border-black/30"
+              errors.howDidYouKnowUs ? "border-red-600" : "border-white/10"
             }`}
             {...register("howDidYouKnowUs", {
               required: f.howKnowRequired,
@@ -436,14 +436,14 @@ const ProfessionalContactForm = () => {
       </div>
 
       <div className="space-y-1.5">
-        <label className="text-[10px] font-semibold text-[#06140d] uppercase tracking-widest ml-1">
+        <label className="text-[10px] font-semibold text-white/70 uppercase tracking-widest ml-1">
           {f.vision}
         </label>
         <textarea
           rows={4}
           maxLength={3500}
           className={`w-full bg-[#0a140f] border rounded-xl p-3.5 text-white placeholder:text-neutral-400 focus:border-[#22c55e]/70 outline-none transition-all text-sm resize-none ${
-            errors.projectDescription ? "border-red-600" : "border-black/30"
+            errors.projectDescription ? "border-red-600" : "border-white/10"
           }`}
           placeholder={f.visionPlaceholder}
           {...register("projectDescription", {
@@ -454,7 +454,7 @@ const ProfessionalContactForm = () => {
             },
             validate: (v) => {
               const words = v.trim().split(/\s+/).filter(Boolean).length;
-              return words <= 500 || "Máximo 500 palabras";
+              return words <= 500 || "M�ximo 500 palabras";
             },
             setValueAs: (v) => {
               if (typeof v !== "string") return v;
@@ -482,11 +482,11 @@ const ProfessionalContactForm = () => {
       </div>
 
       <div className="space-y-2">
-        <label className="text-[10px] font-semibold text-[#06140d] uppercase tracking-widest ml-1">
+        <label className="text-[10px] font-semibold text-white/70 uppercase tracking-widest ml-1">
           {f.files}
         </label>
         <div
-          className="relative border-2 border-dashed border-[#06140d]/35 rounded-2xl p-6 text-center hover:border-[#06140d]/60 hover:bg-[#06140d]/[0.04] transition-all cursor-pointer group"
+          className="relative border-2 border-dashed border-white/20 rounded-2xl p-6 text-center hover:border-white/40 hover:bg-white/[0.04] transition-all cursor-pointer group"
           onClick={() => fileInputRef.current?.click()}
           onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); }}
           onDrop={(e) => { e.preventDefault(); e.stopPropagation(); }}
@@ -499,11 +499,11 @@ const ProfessionalContactForm = () => {
             onChange={handleFileChange}
             accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt"
           />
-          <FiUploadCloud className="w-6 h-6 text-[#06140d]/70 mx-auto mb-2 group-hover:scale-110 transition-transform" />
-          <p className="text-[11px] text-[#06140d] font-semibold">
+          <FiUploadCloud className="w-6 h-6 text-white/60 mx-auto mb-2 group-hover:scale-110 transition-transform" />
+          <p className="text-[11px] text-white/75 font-semibold">
             {f.dropzone}
           </p>
-          <p className="text-[9px] text-[#06140d]/70 mt-1 font-medium">
+          <p className="text-[9px] text-white/50 mt-1 font-medium">
             {f.dropzoneHint}
           </p>
         </div>
@@ -519,7 +519,7 @@ const ProfessionalContactForm = () => {
               exit={{ opacity: 0, scale: 0.9, y: -10 }}
               transition={{ type: "spring", stiffness: 500, damping: 30 }}
               layout
-              className="flex items-center gap-2 bg-surface-dark border border-black/30 px-3 py-1.5 rounded-xl text-[11px] text-white"
+              className="flex items-center gap-2 bg-surface-dark border border-white/10 px-3 py-1.5 rounded-xl text-[11px] text-white"
             >
               <span className="truncate max-w-[150px] font-medium">
                 {file.name}
@@ -552,7 +552,7 @@ const ProfessionalContactForm = () => {
           }}
           whileTap={{ scale: status === "submitting" ? 1 : 0.98 }}
           transition={{ type: "spring", stiffness: 400, damping: 25 }}
-          className="w-full bg-[#06140d] text-white font-bold py-4 rounded-xl border border-[#06140d] transition-all flex items-center justify-center gap-3 disabled:opacity-50 cursor-pointer group hover:bg-[#0d2619] hover:border-[#0d2619]"
+          className="w-full bg-primary text-[#04120c] font-bold py-4 rounded-xl border border-primary transition-all flex items-center justify-center gap-3 disabled:opacity-50 cursor-pointer group hover:border-primary-dark hover:bg-primary-dark"
         >
           {status === "submitting" ? (
             <span className="flex items-center gap-2">

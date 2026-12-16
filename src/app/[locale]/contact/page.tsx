@@ -25,15 +25,15 @@ export default function ContactPage() {
           />
         </div>
 
-        <div className="relative flex items-center justify-center overflow-hidden px-6 py-10 lg:p-14 bg-gradient-to-br from-[#00D96F] via-[#4FD96F] to-[#AEEA72] lg:border-l lg:border-[#0A2A18]/10">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.28),transparent_45%)] opacity-50" />
-          <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
+        <div className="relative flex items-center justify-center overflow-hidden px-6 py-10 lg:p-14 bg-[#070908] lg:border-l lg:border-white/5">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_130%_at_0%_50%,rgba(46,204,112,0.16),transparent_55%)]" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-primary/10 blur-[90px]" />
           <div className="relative z-10 w-full max-w-2xl">
             <div className="mb-10">
-              <h2 className="text-3xl font-bold text-[#082314] mb-2">
+              <h2 className="text-3xl font-bold text-white mb-2">
                 {dict.contactPage.formTitle}
               </h2>
-              <p className="text-sm text-[#0D3320]/75">
+              <p className="text-sm text-white/60">
                 {dict.contactPage.formSubtitle}
               </p>
             </div>
