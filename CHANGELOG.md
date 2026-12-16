@@ -1,3 +1,10 @@
+# [1.3.0-beta.3](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/compare/v1.3.0-beta.2...v1.3.0-beta.3) (2026-12-16)
+
+
+### Features
+
+* optimiza home, rediseña portafolio y adapta hero a móvil ([ca4cbdc](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/commit/ca4cbdcc0847f6e2326260c44202041518ff9f06))
+
 # [1.3.0-beta.2](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/compare/v1.3.0-beta.1...v1.3.0-beta.2) (2026-12-16)
 
 
