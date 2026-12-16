@@ -12,6 +12,7 @@ export interface Project {
   status: "completed" | "development";
   bgType: "aurora" | "none";
   bgColor: string;
+  stack: string[];
 }
 
 type Localized = Record<Locale, string>;
@@ -28,6 +29,7 @@ interface RawProject {
   status: "completed" | "development";
   bgType: "aurora" | "none";
   bgColor: string;
+  stack: string[];
 }
 
 const rawPortfolioData: RawProject[] = [
@@ -45,6 +47,7 @@ const rawPortfolioData: RawProject[] = [
     imgLaptop:
       "/images/proyectos/preview/neo/desktop/neo-gastronomia-deskopt.webp",
     imgMobile: "/images/proyectos/preview/neo/mobile/neo-gastronomia-movil.webp",
+    stack: ["Next.js", "TypeScript", "Mercado Pago", "Dashboard"],
     link: "",
     repo: "https://github.com/Estudio-Camaleon/Neo-Gastronomia",
     status: "development",
@@ -66,6 +69,7 @@ const rawPortfolioData: RawProject[] = [
       "/images/proyectos/preview/mundoanime/desktop/DesktopMundoAnime.webp",
     imgMobile:
       "/images/proyectos/preview/mundoanime/mobile/MobileMundoAnime.webp",
+    stack: ["Next.js", "React", "TypeScript", "CMS"],
     link: "https://mundoanimeok.com.ar",
     repo: "https://github.com/Estudio-Camaleon/MAT-frontend",
     status: "completed",
@@ -85,6 +89,7 @@ const rawPortfolioData: RawProject[] = [
     img: "/images/proyectos/covers/LynxbioPortada.webp",
     imgLaptop: "/images/proyectos/preview/lynxbio/desktop/DesktopLynxBio.webp",
     imgMobile: "/images/proyectos/preview/lynxbio/mobile/MobileLynxBio.webp",
+    stack: ["Next.js", "TypeScript", "Drag & Drop", "SaaS"],
     link: "",
     repo: "https://github.com/LynxWiLd/Frontend-LynxBio",
     status: "development",
@@ -104,6 +109,7 @@ const rawPortfolioData: RawProject[] = [
     img: "/images/proyectos/covers/Portada_Upiti_portfolio.webp",
     imgLaptop: "/images/proyectos/preview/upiti/desktop/DesktopUpiti.webp",
     imgMobile: "/images/proyectos/preview/upiti/mobile/MobileUpiti.webp",
+    stack: ["Next.js", "E-commerce", "Auth", "Dashboard"],
     link: "",
     repo: "https://github.com/Estudio-Camaleon/tienda-upiti",
     status: "completed",
@@ -123,6 +129,7 @@ const rawPortfolioData: RawProject[] = [
     img: "/images/proyectos/covers/Mandarina_portada_portfolio.webp",
     imgLaptop: "",
     imgMobile: "",
+    stack: ["Next.js", "E-commerce", "WhatsApp Checkout", "Dashboard"],
     link: "",
     repo: "https://github.com/Estudio-Camaleon/mandarinastoretuc",
     status: "development",

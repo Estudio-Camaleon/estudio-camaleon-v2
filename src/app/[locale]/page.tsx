@@ -54,9 +54,7 @@ export default function Home() {
           </div>
         </div>
         <StudioIntro />
-        <ParallaxSection distance={160}>
-          <Portfolio />
-        </ParallaxSection>
+        <Portfolio />
       </div>
       <ParallaxSection distance={120}>
         <Process />

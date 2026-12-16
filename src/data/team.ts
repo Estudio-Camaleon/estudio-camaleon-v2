@@ -101,4 +101,3 @@ export function getTeamData(locale: Locale): TeamMember[] {
   }));
 }
 
-export const teamData: TeamMember[] = getTeamData("es");

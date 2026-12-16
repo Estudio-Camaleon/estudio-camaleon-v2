@@ -325,7 +325,7 @@ function up(src: Float32Array, W: number, H: number, ink: Uint8Array) {
 }
 
 function bake(word: string): Baked {
-  const TW = 2048, TH = 512;
+  const TW = 1024, TH = 256;
   const cv = document.createElement("canvas");
   cv.width = TW; cv.height = TH;
   const g = cv.getContext("2d", { willReadFrequently: true })!;
@@ -358,11 +358,11 @@ function bake(word: string): Baked {
   const cell = CAPW / capPx;
   const ink1 = down(ink, TW, TH), ink2 = down(ink1, TW >> 1, TH >> 1);
   const h2 = new Float32Array((TW >> 2) * (TH >> 2));
-  relax(h2, ink2, TW >> 2, TH >> 2, (cell * 4) ** 2, 1.88, 260);
+  relax(h2, ink2, TW >> 2, TH >> 2, (cell * 4) ** 2, 1.88, 80);
   const h1 = up(h2, TW >> 2, TH >> 2, ink1);
-  relax(h1, ink1, TW >> 1, TH >> 1, (cell * 2) ** 2, 1.6, 40);
+  relax(h1, ink1, TW >> 1, TH >> 1, (cell * 2) ** 2, 1.6, 16);
   const h0 = up(h1, TW >> 1, TH >> 1, ink);
-  relax(h0, ink, TW, TH, cell * cell, 1.3, 10);
+  relax(h0, ink, TW, TH, cell * cell, 1.3, 4);
   const dist = chamfer(ink, TW, TH);
   const HC = 0.05;
   let field = new Float32Array(TW * TH);
@@ -396,8 +396,8 @@ function bake(word: string): Baked {
 function Still() {
   const tilt = [-4, 3, -2, 4, -3, 2, -3, 3];
   return (
-    <div aria-hidden="true" className="absolute inset-x-0 top-[190px] flex justify-center lg:top-[200px]">
-      <div className="relative flex items-end gap-[0.05em] text-[18vw] leading-[0.9] lg:text-[min(12.5vw,180px)]" style={{ fontFamily: BALLOON_FONT, fontWeight: 900 }}>
+    <div aria-hidden="true" className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-center md:top-[190px] md:translate-y-0 lg:top-[200px]">
+      <div className="relative flex items-end gap-[0.05em] text-[17vw] leading-[0.9] md:text-[18vw] lg:text-[min(12.5vw,180px)]" style={{ fontFamily: BALLOON_FONT, fontWeight: 900 }}>
         {[...venue.word.slice(0, MAXL)].map((c, i) => {
           const col = css(COLOURS[i % COLOURS.length]);
           return (
@@ -425,8 +425,10 @@ export default function HeroCamaleon() {
     if (!gl) { setShown("still"); return; }
     const canAcc = !!gl.getExtension("EXT_color_buffer_float") || !!gl.getExtension("EXT_color_buffer_half_float");
     const info = gl.getExtension("WEBGL_debug_renderer_info");
-    const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
-    const software = /swiftshader|llvmpipe|software|basic render/i.test(renderer);
+    const renderer = info
+      ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL))
+      : String(gl.getParameter(gl.RENDERER) ?? "");
+    const software = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer);
     const still = reduce || software;
 
     const compile = (type: number, src: string) => {
@@ -471,12 +473,16 @@ export default function HeroCamaleon() {
     const acc = canAcc ? gl.createTexture() : null;
     const fbo = canAcc ? gl.createFramebuffer() : null;
     let W = 0, H = 0, scale = 1, cssW = 1, cssH = 1;
-    const s = { px: 0, py: 0, sx: 0, sy: 0, count: 0, fresh: true, frame: 0, slow: 0, visible: true, raf: 0, last: 0, t0: 0, touched: false, alive: true, first: true, demo: 0 as number };
+    const MAX_SAMPLES = 12;
+    const PIXEL_BUDGET = 5.2e5;
+    let degraded = false;
+    const s = { px: 0, py: 0, sx: 0, sy: 0, scroll: 0, scrollT: 0, count: 0, fresh: true, frame: 0, slow: 0, visible: true, raf: 0, last: 0, t0: 0, touched: false, alive: true, first: true, demo: 0 as number };
     const size = () => {
       const r = box.getBoundingClientRect();
       cssW = Math.max(1, r.width); cssH = Math.max(1, r.height);
-      const dpr = Math.min(software ? 1 : 1.6, window.devicePixelRatio || 1) * scale;
-      const k = Math.min(1, Math.sqrt(1.7e6 / (cssW * cssH * dpr * dpr)));
+      const dpr = Math.min(software ? 1 : 1.5, window.devicePixelRatio || 1);
+      const budget = PIXEL_BUDGET * scale * scale;
+      const k = Math.min(1, Math.sqrt(budget / (cssW * cssH * dpr * dpr)));
       const w = Math.max(2, Math.round(cssW * dpr * k)), h = Math.max(2, Math.round(cssH * dpr * k));
       if (w === W && h === H) return;
       W = w; H = h; cv.width = W; cv.height = H;
@@ -496,11 +502,21 @@ export default function HeroCamaleon() {
     const halton = (i: number, b: number) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
 
     const lens = () => {
-      const wide = cssW >= 1024, aspect = cssW / cssH;
-      const dist = 9.5, el = (wide ? 0.2 : 0.24) - s.sy * 0.025, az = s.sx * 0.06;
+      const wide = cssW >= 1024, mobile = cssW < 768, aspect = cssW / cssH;
+      const dist = 9.5;
       const span = field.halfW * 2 + 0.6;
-      const foc = wide ? Math.min(3.0, (dist * aspect) / (span / 0.84)) : (dist * aspect) / (span / 0.94);
       const tgt = [0, 0.95, 0];
+      if (mobile) {
+        // Escena móvil: más presencia, respuesta suave al scroll y al tacto.
+        const el = 0.24 + (s.scroll - 0.5) * 0.045 - s.sy * 0.03;
+        const az = s.sx * 0.085 + (s.scroll - 0.5) * 0.14;
+        const foc = (dist * aspect) / (span / 0.965);
+        const cam = [dist * Math.sin(az) * Math.cos(el), tgt[1] + dist * Math.sin(el), -dist * Math.cos(az) * Math.cos(el)];
+        const shift = 0.014 + (0.5 - s.scroll) * 0.018;
+        return { cam, tgt, foc, shift, dist };
+      }
+      const el = (wide ? 0.2 : 0.24) - s.sy * 0.025, az = s.sx * 0.06;
+      const foc = wide ? Math.min(3.0, (dist * aspect) / (span / 0.84)) : (dist * aspect) / (span / 0.94);
       const cam = [dist * Math.sin(az) * Math.cos(el), tgt[1] + dist * Math.sin(el), -dist * Math.cos(az) * Math.cos(el)];
       const shift = wide ? 0.1 : 0.17 * Math.min(1, cssH / cssW / 1.6);
       return { cam, tgt, foc, shift, dist };
@@ -576,6 +592,15 @@ export default function HeroCamaleon() {
     const squeeze = (i: number, ms = 280) => { if (reduce) return; press(i); window.setTimeout(() => release(i), ms); };
     const wave = () => { if (reduce) return; L.forEach((_, i) => window.setTimeout(() => squeeze(i, 240), i * 120)); };
 
+    const failToStill = () => {
+      if (!s.alive) return;
+      s.alive = false;
+      cancelAnimationFrame(s.raf);
+      window.clearTimeout(s.demo);
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      setShown("still");
+    };
+
     const frame = (now: number) => {
       s.raf = 0;
       if (!s.visible || !s.alive) return;
@@ -583,6 +608,24 @@ export default function HeroCamaleon() {
       const dt = Math.min(0.033, dtRaw);
       s.last = now; s.frame++;
       if (!s.t0) s.t0 = now;
+      // Si el GPU no sigue el ritmo, bajamos resolucion y, en ultimo caso,
+      // caemos al hero estatico para no bloquear la pagina.
+      if (s.frame > 1 && !still) {
+        if (dtRaw > 0.04) s.slow += Math.min(4, Math.ceil(dtRaw * 40));
+        else if (dtRaw < 0.022) s.slow = Math.max(0, s.slow - 1);
+        if (s.slow >= 4) {
+          s.slow = 0;
+          degraded = true;
+          if (scale > 0.5) {
+            scale = Math.max(0.5, scale * 0.65);
+            size();
+            wake();
+            return;
+          }
+          failToStill();
+          return;
+        }
+      }
       let moving = false;
       if (!reduce) {
         for (const l of L) {
@@ -599,19 +642,33 @@ export default function HeroCamaleon() {
         const ex = s.px - s.sx, ey = s.py - s.sy;
         s.sx += ex * (1 - Math.exp(-dt * 3)); s.sy += ey * (1 - Math.exp(-dt * 3));
         if (Math.abs(ex) + Math.abs(ey) > 0.003) moving = true;
+        if (cssW < 768) {
+          const se = s.scrollT - s.scroll;
+          if (Math.abs(se) > 0.001) {
+            s.scroll += se * (1 - Math.exp(-dt * 5));
+            moving = true;
+          } else if (se !== 0) {
+            s.scroll = s.scrollT;
+          }
+        } else if (s.scroll !== 0) {
+          s.scroll = 0;
+          moving = true;
+        }
       }
       const fast = L.some((l) => Math.abs(l.sv) > 0.4 || Math.abs(l.yv) > 0.4);
       if (s.fresh || !canAcc) { draw(1, 0); s.fresh = false; s.count = 1; }
       else if (moving) { draw(fast ? 0.6 : 0.4, 1 + (s.frame % 64), false); s.count = 4; }
-      else if (s.count < 40) { s.count++; draw(1 / s.count, s.count); }
+      else if (s.count < MAX_SAMPLES) { s.count++; draw(1 / s.count, s.count); }
       if (s.first) { s.first = false; setShown("gl"); }
-      if (!still && dtRaw > 0.03) s.slow++; else s.slow = Math.max(0, s.slow - 2);
-      if (s.slow > 40 && scale > 0.55) { scale *= 0.85; s.slow = 0; size(); }
-      if (moving || s.count < 40) s.raf = requestAnimationFrame(frame);
+      if (moving || s.count < MAX_SAMPLES) s.raf = requestAnimationFrame(frame);
     };
     const wake = () => { if (!s.raf && s.visible && s.alive) { s.last = 0; s.raf = requestAnimationFrame(frame); } };
 
-    const demo = () => { if (!s.alive) return; if (!s.touched && s.visible && !still) wave(); s.demo = window.setTimeout(demo, 7600); };
+    const demo = () => {
+      if (!s.alive || degraded) return;
+      if (!s.touched && s.visible && !still) wave();
+      s.demo = window.setTimeout(demo, 7600);
+    };
     if (!still) s.demo = window.setTimeout(demo, 3600);
 
     size();
@@ -621,6 +678,14 @@ export default function HeroCamaleon() {
     io.observe(box);
     const vis = () => { s.visible = !document.hidden; if (s.visible) wake(); };
     document.addEventListener("visibilitychange", vis);
+    const updateScroll = () => {
+      if (cssW >= 768) { s.scrollT = 0; return; }
+      const r = box.getBoundingClientRect();
+      s.scrollT = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height)));
+      if (s.visible && !still && !degraded) wake();
+    };
+    window.addEventListener("scroll", updateScroll, { passive: true });
+    updateScroll();
     const fontIn = () => !!document.fonts?.check(`900 40px ${BALLOON_FONT.split(",")[0]}`);
     const hadFont = fontIn();
     document.fonts?.ready.then(() => {
@@ -664,9 +729,17 @@ export default function HeroCamaleon() {
         if (hitL && !L[hitL.id].held) { L[hitL.id].dx = hitL.x; L[hitL.id].dy = hitL.y; }
         if (held >= 0 && hitL && hitL.id === held) { L[held].dx = hitL.x; L[held].dy = hitL.y; }
       }
-      if (!still) wake();
+      if (!still && !degraded) wake();
     };
-    const upFn = (e: PointerEvent) => { if (e.pointerId !== pid || held < 0) return; release(held); held = -1; };
+    const upFn = (e: PointerEvent) => {
+      if (e.pointerId === pid && held >= 0) { release(held); held = -1; pid = -1; }
+      // En táctil/lápiz soltamos la inclinación para que la escena vuelva a reposo.
+      if (e.pointerType !== "mouse") {
+        s.px = 0; s.py = 0; lastHover = -1;
+        L.forEach((l) => { if (!l.held) l.dentT = 0; });
+        if (!still && !degraded) wake();
+      }
+    };
     const leave = () => {
       s.px = 0; s.py = 0; lastHover = -1;
       L.forEach((l) => { if (!l.held) l.dentT = 0; });
@@ -677,7 +750,7 @@ export default function HeroCamaleon() {
     box.addEventListener("pointerup", upFn);
     box.addEventListener("pointercancel", upFn);
     box.addEventListener("pointerleave", leave);
-    const lost = (e: Event) => { e.preventDefault(); setShown("still"); };
+    const lost = (e: Event) => { e.preventDefault(); failToStill(); };
     cv.addEventListener("webglcontextlost", lost);
     wake();
 
@@ -685,6 +758,7 @@ export default function HeroCamaleon() {
       s.alive = false;
       cancelAnimationFrame(s.raf); window.clearTimeout(s.demo); ro.disconnect(); io.disconnect();
       document.removeEventListener("visibilitychange", vis);
+      window.removeEventListener("scroll", updateScroll);
       box.removeEventListener("pointerdown", down); box.removeEventListener("pointermove", move);
       box.removeEventListener("pointerup", upFn); box.removeEventListener("pointercancel", upFn);
       box.removeEventListener("pointerleave", leave); cv.removeEventListener("webglcontextlost", lost);
@@ -692,41 +766,72 @@ export default function HeroCamaleon() {
   }, []);
 
   return (
-    <section className="relative isolate overflow-hidden bg-black text-white" style={{ fontFamily: FONT }}>
+    <section
+      className="relative isolate flex min-h-[100dvh] flex-col overflow-hidden bg-[#020303] pt-[76px] text-white md:block md:min-h-0 md:bg-black md:pt-0"
+      style={{ fontFamily: FONT }}
+    >
       <style>{`
         @keyframes balloon-hero-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
         .balloon-hero-rise { animation: balloon-hero-rise 760ms cubic-bezier(0.2, 0.9, 0.2, 1) both; }
         @media (prefers-reduced-motion: reduce) { .balloon-hero-rise { animation: none; } }
       `}</style>
-      <div ref={stage} className="relative h-[780px] w-full" style={{ background: "linear-gradient(180deg, #020303 0%, #050607 50%, #020303 100%)", touchAction: "pan-y" }}>
-        {shown === "still" && <Still />}
-        <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-700 motion-reduce:transition-none ${shown === "gl" ? "opacity-100" : "opacity-0"}`} />
 
-        <div
+      <div
+        ref={stage}
+        className="relative min-h-[140px] w-full flex-1 md:h-[780px] md:min-h-0 md:flex-none"
+        style={{
+          background: "linear-gradient(180deg, #020303 0%, #050607 50%, #020303 100%)",
+          touchAction: "pan-y",
+        }}
+      >
+        {shown === "still" && <Still />}
+        <canvas
+          ref={canvas}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#10b98114_1px,transparent_1px),linear-gradient(to_bottom,#10b98114_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_45%,#000_55%,transparent_100%)]"
+          className={`hero-canvas absolute inset-0 h-full w-full transition-opacity duration-700 motion-reduce:transition-none ${shown === "gl" ? "opacity-100" : "opacity-0"}`}
         />
 
-        <div className="pointer-events-none absolute inset-0 flex flex-col justify-end px-5 pb-7 pt-6 sm:px-10 lg:px-16 lg:pb-12 lg:pt-9">
-          <div className="balloon-hero-rise grid items-end gap-6 lg:grid-cols-[1.45fr_1fr] lg:gap-14">
-            <h1 className="text-[40px] font-extrabold leading-[0.95] tracking-[-0.045em] text-white sm:text-[58px] lg:text-[clamp(56px,5.6vw,80px)]">
+        <div aria-hidden="true" className="hero-ambient-glow pointer-events-none absolute inset-0 md:hidden" />
+        <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />
+      </div>
+
+      <div className="relative z-10 w-full px-5 pb-[calc(5.25rem_+_env(safe-area-inset-bottom,0px))] pt-1 text-center sm:px-10 md:pointer-events-none md:absolute md:inset-0 md:z-auto md:flex md:flex-col md:justify-end md:px-10 md:pb-7 md:pt-6 md:text-left lg:px-16 lg:pb-12 lg:pt-9">
+        <div className="balloon-hero-rise mx-auto flex w-full max-w-[22rem] flex-col items-center gap-3 text-center md:mx-0 md:max-w-none md:items-start md:gap-6 md:text-left lg:grid lg:grid-cols-[1.45fr_1fr] lg:items-end lg:gap-14">
+          <div className="flex w-full flex-col items-center gap-2.5 md:items-start md:gap-0">
+            <p className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-400/20 bg-emerald-400/[0.07] px-2.5 py-1.5 text-[10px] font-semibold uppercase leading-none tracking-[0.1em] text-emerald-200/90 md:sr-only">
+              <span aria-hidden="true" className="relative flex h-1.5 w-1.5 shrink-0">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:hidden" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              </span>
+              {dict.hero.stageHours}
+            </p>
+            <h1 className="text-balance text-[clamp(1.9rem,8.4vw,2.35rem)] font-extrabold leading-[1.02] tracking-[-0.045em] text-white md:text-[58px] md:leading-[0.95] md:text-left lg:text-[clamp(56px,5.6vw,80px)]">
               {dict.hero.stageHeadline[0]}
               <br />
               <span className="text-[#34d399]">{dict.hero.stageHeadline[1]}</span>
             </h1>
-            <div className="flex flex-col items-start gap-5">
-              <p className="max-w-[26rem] text-[16px] font-medium leading-[1.45] text-white/75 lg:text-[18px]">{dict.hero.stageLine}</p>
-              <div className="flex flex-wrap items-center gap-3">
-                <a href="#portfolio" className="pointer-events-auto inline-flex h-[52px] items-center gap-3 whitespace-nowrap rounded-full bg-[#10b981] pl-7 pr-6 text-[15px] font-semibold tracking-[-0.01em] text-[#04120c] shadow-[0_1px_0_rgba(255,255,255,0.25)_inset,0_16px_30px_-14px_rgba(16,185,129,0.8)] outline-none transition-transform duration-200 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#10b981] focus-visible:ring-offset-2 focus-visible:ring-offset-black active:translate-y-0 motion-reduce:transition-none">
-                  {dict.hero.stageCta}
-                </a>
-                <Link href={localizedHref(locale, "/contact")} className="pointer-events-auto inline-flex h-[52px] items-center rounded-full px-5 text-[15px] font-semibold text-white underline decoration-white/30 underline-offset-[6px] outline-none hover:decoration-white focus-visible:ring-2 focus-visible:ring-white">{dict.hero.stageSecondary}</Link>
-              </div>
+          </div>
+
+          <div className="flex w-full flex-col items-center gap-3.5 md:items-start md:gap-5">
+            <p className="max-w-[30rem] text-[15px] font-medium leading-[1.5] text-white/75 md:max-w-[26rem] md:text-[16px] md:leading-[1.45] md:text-left lg:text-[18px]">
+              {dict.hero.stageLine}
+            </p>
+            <div className="grid w-full grid-cols-2 items-center gap-3 md:flex md:w-auto md:flex-wrap md:gap-3">
+              <a
+                href="#portfolio"
+                className="pointer-events-auto inline-flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#10b981] px-4 text-[14px] font-semibold tracking-[-0.01em] text-[#04120c] shadow-[0_1px_0_rgba(255,255,255,0.25)_inset,0_16px_30px_-14px_rgba(16,185,129,0.8)] outline-none transition-transform duration-200 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#10b981] focus-visible:ring-offset-2 focus-visible:ring-offset-black active:translate-y-0 motion-reduce:transition-none md:h-[52px] md:w-auto md:gap-3 md:pl-7 md:pr-6 md:text-[15px]"
+              >
+                {dict.hero.stageCta}
+              </a>
+              <Link
+                href={localizedHref(locale, "/contact")}
+                className="pointer-events-auto inline-flex h-12 w-full items-center justify-center whitespace-nowrap rounded-full border border-white/15 bg-white/[0.06] px-4 text-[14px] font-semibold text-white backdrop-blur-sm outline-none transition-[background-color,border-color,transform] duration-200 hover:border-white/30 hover:bg-white/[0.1] focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-black active:scale-[0.99] motion-reduce:transition-none md:h-[52px] md:w-auto md:border-0 md:bg-transparent md:px-5 md:text-[15px] md:underline md:decoration-white/30 md:underline-offset-[6px] md:backdrop-blur-none md:focus-visible:ring-white md:focus-visible:ring-offset-0 md:hover:border-0 md:hover:bg-transparent md:hover:decoration-white md:active:scale-100"
+              >
+                {dict.hero.stageSecondary}
+              </Link>
             </div>
           </div>
         </div>
-
-        <p className="sr-only">{dict.hero.stageHours}</p>
       </div>
     </section>
   );
