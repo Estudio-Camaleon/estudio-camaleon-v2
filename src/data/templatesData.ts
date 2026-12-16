@@ -87,4 +87,3 @@ export function getTemplatesData(locale: Locale): Template[] {
   }));
 }
 
-export const templatesData: Template[] = getTemplatesData("es");

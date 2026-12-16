@@ -70,14 +70,13 @@ src/
 │  ├─ [locale]/        Rutas localizadas (es/en)
 │  ├─ actions/         Server Actions (envío de emails, reviews)
 │  ├─ globals.css      Estilos globales y animaciones
-│  └─ icon.svg         Favicon
+│  └─ icon.png         Favicon
 ├─ components/
 │  ├─ contact/  home/  landingexpress/  layout/
-│  ├─ portfolio/  team/  ui/  email/
+│  ├─ portfolio/  team/  ui/
 ├─ data/               Contenido estático (portafolio, servicios, proceso, equipo, templates)
-├─ hooks/              Hooks reutilizables
 ├─ i18n/               Configuración y diccionarios es/en
-└─ styles/             Utilidades de estilos
+└─ styles/             Tipografía (next/font/local)
 public/                Assets estáticos (imágenes WebP, fuentes, iconos, videos)
 ```
 

@@ -241,12 +241,14 @@ export const es = {
     empty: "Próximamente más proyectos...",
     viewProject: "Ver proyecto",
     exploreCase: "Explorar caso",
-  },
-  projectStatus: {
-    development: "En Desarrollo",
-  },
-  projectPanel: {
-    explore: "Explorar Caso",
+    viewDemo: "Ver demo",
+    stackLabel: "Stack",
+    inDevelopment: "En desarrollo",
+    live: "En producción",
+    previous: "Proyecto anterior",
+    next: "Proyecto siguiente",
+    goTo: "Ir al proyecto",
+    selectProject: "Seleccionar proyecto",
   },
   projectModal: {
     processing: "Procesando vista",
@@ -560,12 +562,14 @@ export const en: Dictionary = {
     empty: "More projects coming soon...",
     viewProject: "View project",
     exploreCase: "Explore case",
-  },
-  projectStatus: {
-    development: "In Development",
-  },
-  projectPanel: {
-    explore: "Explore Case",
+    viewDemo: "View demo",
+    stackLabel: "Stack",
+    inDevelopment: "In development",
+    live: "Live",
+    previous: "Previous project",
+    next: "Next project",
+    goTo: "Go to project",
+    selectProject: "Select project",
   },
   projectModal: {
     processing: "Processing preview",

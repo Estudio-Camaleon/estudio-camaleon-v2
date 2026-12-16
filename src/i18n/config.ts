@@ -13,6 +13,3 @@ export function localizedHref(locale: Locale, path: string) {
   return normalized === "/" ? `/${locale}` : `/${locale}${normalized}`;
 }
 
-export function alternateLocale(locale: Locale): Locale {
-  return locale === "es" ? "en" : "es";
-}
