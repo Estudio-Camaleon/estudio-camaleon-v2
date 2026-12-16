@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import gsap from "gsap";
 import { Monitor, Smartphone, ArrowLeft, ExternalLink } from "lucide-react";
@@ -92,10 +93,10 @@ export default function ProjectModal({
 
   if (!isOpen || !project) return null;
 
-  return (
+  const modal = (
     <div
       ref={modalRef}
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8"
+      className="fixed inset-0 z-[1200] isolate flex items-center justify-center p-4 md:p-8"
     >
       <div
         ref={overlayRef}
@@ -132,45 +133,101 @@ export default function ProjectModal({
         </div>
 
         {/* Content Body */}
-        <div className="p-6 md:p-12 overflow-y-auto custom-scrollbar flex-grow bg-gradient-to-b from-transparent to-black/40">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain custom-scrollbar bg-gradient-to-b from-transparent to-black/40 p-6 md:p-8">
           {view === "selection" && (
-            <div className="flex flex-col items-center justify-center py-8 md:py-16">
-              <span className="text-primary/80 text-[10px] font-bold uppercase tracking-[0.4em] mb-4">
-                {dict.projectModal.previewMode}
-              </span>
-              <h4 className="text-white text-3xl md:text-4xl font-black mb-12 text-center tracking-tighter">
+            <div className="mx-auto flex w-full max-w-4xl flex-col items-center justify-center py-4 md:py-6">
+              <h4 className="text-center text-3xl font-black tracking-tight text-white md:text-4xl">
                 {dict.projectModal.selectView}
               </h4>
+              <p className="mb-8 mt-3 max-w-md text-center text-sm leading-relaxed text-white/50">
+                {dict.projectModal.selectHint}
+              </p>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-3xl">
+              <div className="grid w-full grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
                 <button
                   onClick={() => setView("desktop")}
-                  className="group relative flex flex-col items-center gap-6 p-8 sm:p-12 rounded-[2rem] bg-[#0f0f0f] border border-white/5 hover:border-primary/30 transition-all duration-300 hover:-translate-y-2 shadow-xl"
+                  className="group relative flex w-full flex-col overflow-hidden rounded-[1.75rem] border border-white/10 bg-zinc-900/70 p-6 text-left shadow-[0_12px_40px_rgba(0,0,0,0.28)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-emerald-400/50 hover:bg-zinc-900/90 hover:shadow-[0_0_24px_rgba(16,185,129,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0D0C] active:translate-y-0 sm:p-7"
                 >
-                  <div className="p-6 rounded-3xl bg-white/5 group-hover:bg-primary/20 transition-colors">
-                    <Monitor
-                      className="w-12 h-12 text-white/50 group-hover:text-primary transition-colors"
-                      strokeWidth={1.5}
-                    />
+                  <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_0%,rgba(16,185,129,0.14),transparent_70%)] opacity-70 transition-opacity duration-300 group-hover:opacity-100" />
+                  <div className="relative mb-6 overflow-hidden rounded-2xl border border-white/10 bg-[#0A0D0C] p-4">
+                    <div className="rounded-xl border border-white/10 bg-[#111615] shadow-inner">
+                      <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2.5">
+                        <span className="h-2 w-2 rounded-full bg-white/15" />
+                        <span className="h-2 w-2 rounded-full bg-white/15" />
+                        <span className="h-2 w-2 rounded-full bg-emerald-400/70" />
+                        <div className="ml-3 h-2 w-24 rounded-full bg-white/10" />
+                      </div>
+                      <div className="grid grid-cols-[72px_1fr] gap-3 p-3">
+                        <div className="space-y-2 rounded-lg bg-white/[0.03] p-2">
+                          <div className="h-2 w-full rounded bg-emerald-400/30" />
+                          <div className="h-2 w-4/5 rounded bg-white/10" />
+                          <div className="h-2 w-3/4 rounded bg-white/10" />
+                          <div className="mt-4 h-10 rounded-md bg-emerald-500/10 ring-1 ring-emerald-400/15" />
+                        </div>
+                        <div className="space-y-2">
+                          <div className="h-14 rounded-lg bg-gradient-to-r from-emerald-500/20 via-emerald-400/10 to-transparent ring-1 ring-white/5" />
+                          <div className="grid grid-cols-3 gap-2">
+                            <div className="h-12 rounded-md bg-white/[0.05] ring-1 ring-white/5" />
+                            <div className="h-12 rounded-md bg-white/[0.05] ring-1 ring-white/5" />
+                            <div className="h-12 rounded-md bg-emerald-500/10 ring-1 ring-emerald-400/20" />
+                          </div>
+                          <div className="h-10 rounded-md bg-white/[0.04] ring-1 ring-white/5" />
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                  <span className="font-bold text-white uppercase tracking-[0.2em] text-xs">
-                    {dict.projectModal.desktopVersion}
-                  </span>
+
+                  <div className="relative mt-auto flex items-end justify-between gap-4">
+                    <div>
+                      <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white/70 transition-all duration-300 group-hover:border-emerald-400/30 group-hover:bg-emerald-500/10 group-hover:text-emerald-300">
+                        <Monitor className="h-5 w-5" strokeWidth={1.5} />
+                      </div>
+                      <p className="text-sm font-bold uppercase tracking-[0.2em] text-white">
+                        {dict.projectModal.desktopVersion}
+                      </p>
+                      <p className="mt-2 text-sm text-white/45 transition-colors duration-300 group-hover:text-white/65">
+                        {dict.projectModal.desktopHint}
+                      </p>
+                    </div>
+
+                  </div>
                 </button>
 
                 <button
                   onClick={() => setView("mobile")}
-                  className="group relative flex flex-col items-center gap-6 p-8 sm:p-12 rounded-[2rem] bg-[#0f0f0f] border border-white/5 hover:border-primary/30 transition-all duration-300 hover:-translate-y-2 shadow-xl"
+                  className="group relative flex w-full flex-col overflow-hidden rounded-[1.75rem] border border-white/10 bg-zinc-900/70 p-6 text-left shadow-[0_12px_40px_rgba(0,0,0,0.28)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-emerald-400/50 hover:bg-zinc-900/90 hover:shadow-[0_0_24px_rgba(16,185,129,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0D0C] active:translate-y-0 sm:p-7"
                 >
-                  <div className="p-6 rounded-3xl bg-white/5 group-hover:bg-primary/20 transition-colors">
-                    <Smartphone
-                      className="w-12 h-12 text-white/50 group-hover:text-primary transition-colors"
-                      strokeWidth={1.5}
-                    />
+                  <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_0%,rgba(16,185,129,0.14),transparent_70%)] opacity-70 transition-opacity duration-300 group-hover:opacity-100" />
+                  <div className="relative mb-6 flex justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#0A0D0C] px-6 py-5">
+                    <div className="w-[132px] rounded-[1.6rem] border border-white/10 bg-[#111615] p-2 shadow-inner">
+                      <div className="mx-auto mb-2 h-1.5 w-10 rounded-full bg-white/15" />
+                      <div className="space-y-2 rounded-[1rem] bg-black/20 p-2">
+                        <div className="h-14 rounded-lg bg-gradient-to-br from-emerald-500/25 to-emerald-400/5 ring-1 ring-emerald-400/15" />
+                        <div className="h-2 w-4/5 rounded bg-white/15" />
+                        <div className="h-2 w-3/5 rounded bg-white/10" />
+                        <div className="space-y-1.5 pt-1">
+                          <div className="h-7 rounded-md bg-white/[0.05] ring-1 ring-white/5" />
+                          <div className="h-7 rounded-md bg-white/[0.05] ring-1 ring-white/5" />
+                        </div>
+                        <div className="mt-2 h-7 rounded-full bg-emerald-500/20 ring-1 ring-emerald-400/25" />
+                      </div>
+                    </div>
                   </div>
-                  <span className="font-bold text-white uppercase tracking-[0.2em] text-xs">
-                    {dict.projectModal.mobileVersion}
-                  </span>
+
+                  <div className="relative mt-auto flex items-end justify-between gap-4">
+                    <div>
+                      <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white/70 transition-all duration-300 group-hover:border-emerald-400/30 group-hover:bg-emerald-500/10 group-hover:text-emerald-300">
+                        <Smartphone className="h-5 w-5" strokeWidth={1.5} />
+                      </div>
+                      <p className="text-sm font-bold uppercase tracking-[0.2em] text-white">
+                        {dict.projectModal.mobileVersion}
+                      </p>
+                      <p className="mt-2 text-sm text-white/45 transition-colors duration-300 group-hover:text-white/65">
+                        {dict.projectModal.mobileHint}
+                      </p>
+                    </div>
+
+                  </div>
                 </button>
               </div>
             </div>
@@ -244,6 +301,7 @@ export default function ProjectModal({
           )}
         </div>
       </div>
-    </div>
-  );
+    </div>  );
+
+  return typeof document !== "undefined" ? createPortal(modal, document.body) : null;
 }

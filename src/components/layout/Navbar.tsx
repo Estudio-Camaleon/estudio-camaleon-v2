@@ -57,7 +57,6 @@ const Navbar = () => {
   const navLinks = [
     { href: localizedHref(locale, "/"), label: dict.nav.home },
     { href: localizedHref(locale, "/servicios"), label: dict.nav.services },
-    { href: localizedHref(locale, "/portfolio"), label: dict.nav.portfolio },
     { href: localizedHref(locale, "/contact"), label: dict.nav.contact },
   ];
 
@@ -124,15 +123,16 @@ const Navbar = () => {
           <div className="flex items-center justify-between gap-4">
             <Link
               href={localizedHref(locale, "/")}
-              className="relative w-40 h-10 md:w-48 md:h-12 transition-transform hover:scale-105 active:scale-95"
+              className="relative flex h-12 w-12 items-center justify-center transition-transform hover:scale-105 active:scale-95 md:h-14 md:w-14"
             >
               <Image
-                src="/icons/Logowebjunto.svg"
+                src="/icons/logo-camaleon-redondo-negro.webp"
                 alt="Estudio Camaleón"
-                fill
-                className="object-contain"
+                width={96}
+                height={96}
                 priority
-                sizes="(max-width: 768px) 120px, 192px"
+                draggable={false}
+                className="pointer-events-none h-full w-full select-none object-contain"
               />
             </Link>
 

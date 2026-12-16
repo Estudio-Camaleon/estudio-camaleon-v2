@@ -4,9 +4,14 @@ import { motion, useReducedMotion } from "framer-motion";
 import { getScrumSteps } from "@/data/process";
 import { useI18n } from "@/i18n/LocaleProvider";
 import { GreenFeatureCard } from "@/components/ui/GreenFeatureCard";
-import { FiClock, FiShuffle, FiMessageCircle, FiEye, FiZap } from "react-icons/fi";
 
-const icons = [FiClock, FiShuffle, FiMessageCircle, FiEye, FiZap];
+const cardImages = [
+  "/images/cards-proceso/camaleon_1_rojo.webp",
+  "/images/cards-proceso/camaleon_2_azul.webp",
+  "/images/cards-proceso/camaleon_3_amarillo.webp",
+  "/images/cards-proceso/camaleon_4_violeta.webp",
+  "/images/cards-proceso/camaleon_5_naranja.webp",
+];
 
 const containerVariants = {
   hidden: {},
@@ -179,7 +184,7 @@ const Process = () => {
           className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-5"
         >
           {trustBadges.map((badge, i) => {
-            const Icon = icons[i] ?? FiZap;
+            const image = cardImages[i];
             return (
               <motion.div
                 key={badge.title ?? i}
@@ -188,7 +193,8 @@ const Process = () => {
               >
                 <GreenFeatureCard
                   className="h-full min-h-[190px] sm:min-h-[210px]"
-                  icon={<Icon className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" />}
+                  image={image ? { src: image, alt: badge.title ?? "" } : undefined}
+                  imageFit="contain"
                   title={badge.title}
                   description={badge.desc}
                 />
