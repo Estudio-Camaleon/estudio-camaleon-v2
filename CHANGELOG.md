@@ -1,3 +1,10 @@
+# [1.3.0-beta.2](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/compare/v1.3.0-beta.1...v1.3.0-beta.2) (2026-12-16)
+
+
+### Features
+
+* **ui:** rediseno final de hero, equipo y portafolio ([405a184](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/commit/405a184a95b33b815d0411a01535fab835b0b649))
+
 # [1.3.0-beta.1](https://github.com/Estudio-Camaleon/estudio-camaleon-v2/compare/v1.2.2...v1.3.0-beta.1) (2026-12-12)
 
 
